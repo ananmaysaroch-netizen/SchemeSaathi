@@ -34,7 +34,6 @@
         "Student should be pursuing a regular course."
       ]
     },
-
     {
       "id": "post-matric-sc",
       "name": "Post-Matric Scholarship for SC Students",
@@ -67,7 +66,6 @@
         "Applicant must be pursuing eligible post-matriculation education."
       ]
     },
-
     {
       "id": "top-class-sc",
       "name": "Top Class Education Scheme for SC Students",
@@ -99,7 +97,6 @@
         "Institution and course must satisfy scheme requirements."
       ]
     },
-
     {
       "id": "nmmss",
       "name": "National Means-cum-Merit Scholarship Scheme",
@@ -130,7 +127,6 @@
         "Selection-test requirements apply."
       ]
     },
-
     {
       "id": "post-matric-obc",
       "name": "Post-Matric Scholarship for OBC Students",
@@ -163,7 +159,6 @@
         "Applicant must pursue an eligible post-matriculation course."
       ]
     },
-
     {
       "id": "top-class-obc-ebc-dnt",
       "name": "Top Class Education for OBC, EBC and DNT Students",
@@ -195,7 +190,6 @@
         "Institution and course must satisfy scheme requirements."
       ]
     },
-
     {
       "id": "pm-kisan",
       "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
@@ -221,7 +215,6 @@
         "Income-tax payers are excluded under the scheme rules."
       ]
     },
-
     {
       "id": "pmfby",
       "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
@@ -249,7 +242,6 @@
         "Actual eligibility should be verified for the farmer's State, crop and season."
       ]
     },
-
     {
       "id": "kisan-credit-card",
       "name": "Kisan Credit Card (KCC)",
@@ -274,7 +266,6 @@
         "Loan amount and terms depend on the applicable credit assessment."
       ]
     },
-
     {
       "id": "pm-kusum",
       "name": "PM-KUSUM",
@@ -300,7 +291,6 @@
         "Certain components support individual farmers and agricultural pump users."
       ]
     },
-
     {
       "id": "agriculture-infrastructure-fund",
       "name": "Agriculture Infrastructure Fund (AIF)",
