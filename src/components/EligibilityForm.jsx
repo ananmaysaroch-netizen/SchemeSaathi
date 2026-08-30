@@ -1,28 +1,18 @@
 import { useState } from "react";
-
-import FormField from "./FormField.jsx";
-
-import {
-  emptyForm,
-  indianStates,
-} from "../data/formOptions.js";
-
 import "./EligibilityForm.css";
-
 
 function EligibilityForm({
   onSearch,
-  isLoading = false,
+  isLoading,
   selectedProfile,
   onChangeProfile,
 }) {
-
-  // =========================================
-  // FORM STATE
-  // =========================================
-
   const [form, setForm] = useState({
-    ...emptyForm,
+    age: "",
+    state: "",
+    annualIncome: "",
+    gender: "",
+    location: "",
 
     educationLevel: "",
     percentage: "",
@@ -36,285 +26,521 @@ function EligibilityForm({
     irrigation: "",
   });
 
-
-  // =========================================
-  // HANDLE INPUT CHANGE
-  // =========================================
-
   function handleChange(event) {
-
     const { name, value } = event.target;
 
-    setForm((current) => ({
-      ...current,
+    setForm((previous) => ({
+      ...previous,
       [name]: value,
     }));
   }
 
-
-  // =========================================
-  // SUBMIT
-  // =========================================
-
   function handleSubmit(event) {
-
     event.preventDefault();
-
-    if (onSearch) {
-
-      onSearch({
-        ...form,
-
-        // Profile comes from WhoAreYou
-        occupation: selectedProfile,
-      });
-
-    }
+    onSearch(form);
   }
 
-
-  // =========================================
-  // PROFILE
-  // =========================================
-
-  const isStudent =
-    selectedProfile === "Student";
-
-  const isFarmer =
-    selectedProfile === "Farmer";
-
-
-  // =========================================
-  // DON'T SHOW FORM WITHOUT PROFILE
-  // =========================================
-
+  // Don't show the form until a profile is selected
   if (!selectedProfile) {
     return null;
   }
 
-
   return (
+    <section className="eligibility" id="eligibility">
 
-    <section
-      className="eligibility"
-      aria-labelledby="eligibility-heading"
-    >
-
-      {/* =====================================
-          HEADER
-      ===================================== */}
+      {/* HEADER */}
 
       <div className="eligibility-header">
 
-        <div className="form-top-row">
+        <span className="section-badge">
+          STEP 2
+        </span>
+
+        <h2>
+          Tell us a little about yourself
+        </h2>
+
+        <p>
+          These details help SchemeSaathi find government
+          schemes that are relevant to your profile.
+        </p>
+
+        <div className="selected-profile">
+          <span>Selected profile:</span>
+
+          <strong>
+            {selectedProfile}
+          </strong>
 
           <button
             type="button"
-            className="form-back-button"
             onClick={onChangeProfile}
+            className="change-profile-button"
           >
-            ← Change profile
+            Change
           </button>
-
-          <span className="form-step">
-            STEP 1 OF 2
-          </span>
-
-        </div>
-
-
-        {/* PROFILE HEADING */}
-
-        <div className="profile-heading">
-
-          <div className="profile-heading-icon">
-            {isStudent ? "🎓" : "🌾"}
-          </div>
-
-          <div>
-
-            <span className="form-profile-label">
-              {isStudent
-                ? "STUDENT PROFILE"
-                : "FARMER PROFILE"}
-            </span>
-
-            <h2 id="eligibility-heading">
-              Tell us about yourself
-            </h2>
-
-          </div>
-
-        </div>
-
-
-        <p>
-          A few details will help SchemeSaathi find
-          schemes that match your profile.
-        </p>
-
-
-        {/* PROGRESS */}
-
-        <div className="form-progress">
-
-          <div className="progress-track">
-
-            <div className="progress-fill"></div>
-
-          </div>
-
-          <span>
-            Almost there — just a few details
-          </span>
-
         </div>
 
       </div>
 
 
-      {/* =====================================
-          FORM
-      ===================================== */}
+      {/* FORM */}
 
-      <form
-        className="eligibility-form"
-        onSubmit={handleSubmit}
-      >
+      <form onSubmit={handleSubmit}>
+
+        {/* BASIC INFORMATION */}
+
+        <div className="form-section">
+
+          <h3>
+            Basic Information
+          </h3>
+
+          <div className="form-grid">
+
+            {/* AGE */}
+
+            <div className="form-field">
+
+              <label htmlFor="age">
+                Age
+              </label>
+
+              <input
+                id="age"
+                name="age"
+                type="number"
+                min="1"
+                max="120"
+                value={form.age}
+                onChange={handleChange}
+                placeholder="Enter your age"
+                required
+              />
+
+            </div>
 
 
-        {/* =====================================
-            BASIC INFORMATION
-        ===================================== */}
+            {/* STATE */}
 
-        <div className="form-grid">
+            <div className="form-field">
 
-          <FormField
-            id="age"
-            label="Age"
-            type="number"
-            value={form.age}
-            onChange={handleChange}
-            placeholder="Enter your age"
-          />
+              <label htmlFor="state">
+                State
+              </label>
+
+              <select
+                id="state"
+                name="state"
+                value={form.state}
+                onChange={handleChange}
+                required
+              >
+
+                <option value="">
+                  Select your state
+                </option>
+
+                <option value="Andhra Pradesh">
+                  Andhra Pradesh
+                </option>
+
+                <option value="Arunachal Pradesh">
+                  Arunachal Pradesh
+                </option>
+
+                <option value="Assam">
+                  Assam
+                </option>
+
+                <option value="Bihar">
+                  Bihar
+                </option>
+
+                <option value="Chandigarh">
+                  Chandigarh
+                </option>
+
+                <option value="Chhattisgarh">
+                  Chhattisgarh
+                </option>
+
+                <option value="Delhi">
+                  Delhi
+                </option>
+
+                <option value="Goa">
+                  Goa
+                </option>
+
+                <option value="Gujarat">
+                  Gujarat
+                </option>
+
+                <option value="Haryana">
+                  Haryana
+                </option>
+
+                <option value="Himachal Pradesh">
+                  Himachal Pradesh
+                </option>
+
+                <option value="Jammu and Kashmir">
+                  Jammu and Kashmir
+                </option>
+
+                <option value="Jharkhand">
+                  Jharkhand
+                </option>
+
+                <option value="Karnataka">
+                  Karnataka
+                </option>
+
+                <option value="Kerala">
+                  Kerala
+                </option>
+
+                <option value="Madhya Pradesh">
+                  Madhya Pradesh
+                </option>
+
+                <option value="Maharashtra">
+                  Maharashtra
+                </option>
+
+                <option value="Manipur">
+                  Manipur
+                </option>
+
+                <option value="Meghalaya">
+                  Meghalaya
+                </option>
+
+                <option value="Mizoram">
+                  Mizoram
+                </option>
+
+                <option value="Nagaland">
+                  Nagaland
+                </option>
+
+                <option value="Odisha">
+                  Odisha
+                </option>
+
+                <option value="Punjab">
+                  Punjab
+                </option>
+
+                <option value="Rajasthan">
+                  Rajasthan
+                </option>
+
+                <option value="Sikkim">
+                  Sikkim
+                </option>
+
+                <option value="Tamil Nadu">
+                  Tamil Nadu
+                </option>
+
+                <option value="Telangana">
+                  Telangana
+                </option>
+
+                <option value="Tripura">
+                  Tripura
+                </option>
+
+                <option value="Uttar Pradesh">
+                  Uttar Pradesh
+                </option>
+
+                <option value="Uttarakhand">
+                  Uttarakhand
+                </option>
+
+                <option value="West Bengal">
+                  West Bengal
+                </option>
+
+              </select>
+
+            </div>
 
 
-          <FormField
-            id="state"
-            label="State"
-            type="select"
-            options={indianStates}
-            value={form.state}
-            onChange={handleChange}
-            placeholder="Select your state"
-          />
+            {/* INCOME */}
+
+            <div className="form-field">
+
+              <label htmlFor="annualIncome">
+                Annual Family Income
+              </label>
+
+              <input
+                id="annualIncome"
+                name="annualIncome"
+                type="number"
+                min="0"
+                value={form.annualIncome}
+                onChange={handleChange}
+                placeholder="e.g. 250000"
+                required
+              />
+
+            </div>
 
 
-          <FormField
-            id="annualIncome"
-            label="Annual family income (₹)"
-            type="number"
-            value={form.annualIncome}
-            onChange={handleChange}
-            placeholder="e.g. 250000"
-          />
+            {/* GENDER */}
+
+            <div className="form-field">
+
+              <label htmlFor="gender">
+                Gender
+              </label>
+
+              <select
+                id="gender"
+                name="gender"
+                value={form.gender}
+                onChange={handleChange}
+              >
+
+                <option value="">
+                  Prefer not to say
+                </option>
+
+                <option value="Male">
+                  Male
+                </option>
+
+                <option value="Female">
+                  Female
+                </option>
+
+                <option value="Other">
+                  Other
+                </option>
+
+              </select>
+
+            </div>
+
+
+            {/* AREA */}
+
+            <div className="form-field">
+
+              <label htmlFor="location">
+                Area
+              </label>
+
+              <select
+                id="location"
+                name="location"
+                value={form.location}
+                onChange={handleChange}
+              >
+
+                <option value="">
+                  Select area
+                </option>
+
+                <option value="Urban">
+                  Urban
+                </option>
+
+                <option value="Rural">
+                  Rural
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
 
         </div>
 
 
-        {/* =====================================
-            STUDENT INFORMATION
-        ===================================== */}
+        {/* STUDENT INFORMATION */}
 
-        {isStudent && (
+        {selectedProfile === "Student" && (
 
-          <div className="conditional-section">
+          <div className="form-section profile-specific">
 
-            <div className="conditional-heading">
-
-              <span className="section-label">
-                STEP 2
-              </span>
-
-              <h3>
-                Student information
-              </h3>
-
-              <p>
-                A few additional details will help us
-                find scholarships that match your profile.
-              </p>
-
-            </div>
-
+            <h3>
+              Student Information
+            </h3>
 
             <div className="form-grid">
 
               {/* EDUCATION */}
 
-              <FormField
-                id="educationLevel"
-                label="Current education level"
-                type="select"
-                options={[
-                  "Class 11",
-                  "Class 12",
-                  "Undergraduate",
-                  "Postgraduate",
-                  "Professional course",
-                ]}
-                value={form.educationLevel}
-                onChange={handleChange}
-                placeholder="Select education level"
-              />
+              <div className="form-field">
+
+                <label htmlFor="educationLevel">
+                  Education Level
+                </label>
+
+                <select
+                  id="educationLevel"
+                  name="educationLevel"
+                  value={form.educationLevel}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select education level
+                  </option>
+
+                  <option value="School">
+                    School
+                  </option>
+
+                  <option value="12th">
+                    Class 12
+                  </option>
+
+                  <option value="Diploma">
+                    Diploma
+                  </option>
+
+                  <option value="Undergraduate">
+                    Undergraduate
+                  </option>
+
+                  <option value="Postgraduate">
+                    Postgraduate
+                  </option>
+
+                  <option value="PhD">
+                    PhD
+                  </option>
+
+                </select>
+
+              </div>
 
 
               {/* PERCENTAGE */}
 
-              <FormField
-                id="percentage"
-                label="Previous / Class XII percentage"
-                type="number"
-                value={form.percentage}
-                onChange={handleChange}
-                placeholder="e.g. 85"
-              />
+              <div className="form-field">
+
+                <label htmlFor="percentage">
+                  Percentage
+                </label>
+
+                <input
+                  id="percentage"
+                  name="percentage"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value={form.percentage}
+                  onChange={handleChange}
+                  placeholder="e.g. 82"
+                />
+
+              </div>
 
 
               {/* CATEGORY */}
 
-              <FormField
-                id="category"
-                label="Social category"
-                type="select"
-                options={[
-                  "General",
-                  "OBC",
-                  "SC",
-                  "ST",
-                  "EWS",
-                  "Other",
-                ]}
-                value={form.category}
-                onChange={handleChange}
-                placeholder="Select category"
-              />
+              <div className="form-field">
+
+                <label htmlFor="category">
+                  Category
+                </label>
+
+                <select
+                  id="category"
+                  name="category"
+                  value={form.category}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select category
+                  </option>
+
+                  <option value="General">
+                    General
+                  </option>
+
+                  <option value="OBC">
+                    OBC
+                  </option>
+
+                  <option value="SC">
+                    SC
+                  </option>
+
+                  <option value="ST">
+                    ST
+                  </option>
+
+                  <option value="EWS">
+                    EWS
+                  </option>
+
+                </select>
+
+              </div>
 
 
-              {/* COURSE TYPE */}
+              {/* COURSE */}
 
-              <FormField
-                id="courseType"
-                label="Course type"
-                type="select"
-                options={[
-                  "Regular",
-                  "Distance / Correspondence",
-                ]}
-                value={form.courseType}
-                onChange={handleChange}
-                placeholder="Select course type"
-              />
+              <div className="form-field">
+
+                <label htmlFor="courseType">
+                  Course Type
+                </label>
+
+                <select
+                  id="courseType"
+                  name="courseType"
+                  value={form.courseType}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select course type
+                  </option>
+
+                  <option value="Engineering">
+                    Engineering
+                  </option>
+
+                  <option value="Medical">
+                    Medical
+                  </option>
+
+                  <option value="Arts">
+                    Arts
+                  </option>
+
+                  <option value="Commerce">
+                    Commerce
+                  </option>
+
+                  <option value="Science">
+                    Science
+                  </option>
+
+                  <option value="Management">
+                    Management
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+
+                </select>
+
+              </div>
 
             </div>
 
@@ -323,115 +549,178 @@ function EligibilityForm({
         )}
 
 
-        {/* =====================================
-            FARMER INFORMATION
-        ===================================== */}
+        {/* FARMER INFORMATION */}
 
-        {isFarmer && (
+        {selectedProfile === "Farmer" && (
 
-          <div className="conditional-section">
+          <div className="form-section profile-specific">
 
-            <div className="conditional-heading">
-
-              <span className="section-label">
-                STEP 2
-              </span>
-
-              <h3>
-                Farmer information
-              </h3>
-
-              <p>
-                These details help us find agricultural
-                schemes that may be relevant to you.
-              </p>
-
-            </div>
-
+            <h3>
+              Farmer Information
+            </h3>
 
             <div className="form-grid">
 
-              {/* LAND OWNERSHIP */}
+              {/* LAND */}
 
-              <FormField
-                id="ownsLand"
-                label="Do you own or cultivate agricultural land?"
-                type="select"
-                options={[
-                  "Yes",
-                  "No",
-                ]}
-                value={form.ownsLand}
-                onChange={handleChange}
-                placeholder="Select an option"
-              />
+              <div className="form-field">
+
+                <label htmlFor="ownsLand">
+                  Do you own agricultural land?
+                </label>
+
+                <select
+                  id="ownsLand"
+                  name="ownsLand"
+                  value={form.ownsLand}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select
+                  </option>
+
+                  <option value="Yes">
+                    Yes
+                  </option>
+
+                  <option value="No">
+                    No
+                  </option>
+
+                </select>
+
+              </div>
 
 
               {/* LAND SIZE */}
 
-              {form.ownsLand === "Yes" && (
+              <div className="form-field">
 
-                <FormField
+                <label htmlFor="landSize">
+                  Land Size (acres)
+                </label>
+
+                <input
                   id="landSize"
-                  label="Approximate agricultural land size (acres)"
+                  name="landSize"
                   type="number"
+                  min="0"
+                  step="0.01"
                   value={form.landSize}
                   onChange={handleChange}
-                  placeholder="Enter land size"
+                  placeholder="e.g. 2.5"
                 />
 
-              )}
+              </div>
 
 
               {/* FARMING TYPE */}
 
-              <FormField
-                id="farmingType"
-                label="What type of farming do you do?"
-                type="select"
-                options={[
-                  "Crop farming",
-                  "Horticulture",
-                  "Livestock",
-                  "Mixed farming",
-                  "Other",
-                ]}
-                value={form.farmingType}
-                onChange={handleChange}
-                placeholder="Select farming type"
-              />
+              <div className="form-field">
+
+                <label htmlFor="farmingType">
+                  Farming Type
+                </label>
+
+                <select
+                  id="farmingType"
+                  name="farmingType"
+                  value={form.farmingType}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select farming type
+                  </option>
+
+                  <option value="Crop">
+                    Crop Farming
+                  </option>
+
+                  <option value="Dairy">
+                    Dairy
+                  </option>
+
+                  <option value="Horticulture">
+                    Horticulture
+                  </option>
+
+                  <option value="Mixed">
+                    Mixed Farming
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+
+                </select>
+
+              </div>
 
 
               {/* KCC */}
 
-              <FormField
-                id="hasKCC"
-                label="Do you have an active Kisan Credit Card (KCC)?"
-                type="select"
-                options={[
-                  "Yes",
-                  "No",
-                ]}
-                value={form.hasKCC}
-                onChange={handleChange}
-                placeholder="Select an option"
-              />
+              <div className="form-field">
+
+                <label htmlFor="hasKCC">
+                  Do you have KCC?
+                </label>
+
+                <select
+                  id="hasKCC"
+                  name="hasKCC"
+                  value={form.hasKCC}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select
+                  </option>
+
+                  <option value="Yes">
+                    Yes
+                  </option>
+
+                  <option value="No">
+                    No
+                  </option>
+
+                </select>
+
+              </div>
 
 
               {/* IRRIGATION */}
 
-              <FormField
-                id="irrigation"
-                label="Do you use irrigation on your farm?"
-                type="select"
-                options={[
-                  "Yes",
-                  "No",
-                ]}
-                value={form.irrigation}
-                onChange={handleChange}
-                placeholder="Select an option"
-              />
+              <div className="form-field">
+
+                <label htmlFor="irrigation">
+                  Irrigation Available
+                </label>
+
+                <select
+                  id="irrigation"
+                  name="irrigation"
+                  value={form.irrigation}
+                  onChange={handleChange}
+                >
+
+                  <option value="">
+                    Select
+                  </option>
+
+                  <option value="Yes">
+                    Yes
+                  </option>
+
+                  <option value="No">
+                    No
+                  </option>
+
+                </select>
+
+              </div>
 
             </div>
 
@@ -440,27 +729,28 @@ function EligibilityForm({
         )}
 
 
-        {/* =====================================
-            SUBMIT BUTTON
-        ===================================== */}
+        {/* SUBMIT BUTTON */}
 
-        <button
-          className="eligibility-submit"
-          type="submit"
-          disabled={isLoading}
-        >
+        <div className="form-actions">
 
-          {isLoading
-            ? "Finding schemes..."
-            : "Find Schemes →"}
+          <button
+            type="submit"
+            className="find-schemes-button"
+            disabled={isLoading}
+          >
 
-        </button>
+            {isLoading
+              ? "Finding Schemes..."
+              : "Find My Schemes →"}
+
+          </button>
+
+        </div>
 
       </form>
 
     </section>
   );
 }
-
 
 export default EligibilityForm;

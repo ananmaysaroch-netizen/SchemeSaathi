@@ -1,520 +1,650 @@
-from pathlib import Path
-import json
-
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-
-
-# =========================================
-# FASTAPI APP
-# =========================================
-
-app = FastAPI(title="SchemeSaathi API")
-
-
-# =========================================
-# CORS
-# =========================================
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
-# =========================================
-# SCHEMES FILE
-# =========================================
-
-BASE_DIR = Path(__file__).resolve().parent
-SCHEMES_FILE = BASE_DIR / "schemes.json"
-
-
-def load_schemes():
-    with open(SCHEMES_FILE, "r", encoding="utf-8") as file:
-        data = json.load(file)
-
-    return data.get("schemes", [])
-
-
-# =========================================
-# USER DETAILS
-# =========================================
-
-class UserDetails(BaseModel):
-
-    # Basic information
-    age: int
-    state: str
-    income: float
-    occupation: str
-
-    # Student information
-    educationLevel: str = ""
-    percentage: float | None = None
-    category: str = ""
-    courseType: str = ""
-
-    # Farmer information
-    ownsLand: str = ""
-    landSize: float | None = None
-    farmingType: str = ""
-    hasKCC: str = ""
-    irrigation: str = ""
-
-    # Compatibility fields
-    student: bool = False
-    area: str = ""
-    gender: str = ""
-
-
-# =========================================
-# HEALTH CHECK
-# =========================================
-
-@app.get("/api/health")
-def health_check():
-
-    return {
-        "status": "ok",
-        "message": "SchemeSaathi backend is running",
-    }
-
-
-# =========================================
-# FIND SCHEMES
-# =========================================
-
-@app.post("/api/find-schemes")
-def find_schemes(user: UserDetails):
-
-    schemes = load_schemes()
-
-    matching_schemes = []
-
-
-    # =====================================
-    # NORMALIZE USER INFORMATION
-    # =====================================
-
-    user_occupation = user.occupation.strip().lower()
-
-    user_state = user.state.strip().lower()
-
-    user_area = user.area.strip().lower()
-
-    user_gender = user.gender.strip().lower()
-
-    user_education = user.educationLevel.strip().lower()
-
-    user_category = user.category.strip().lower()
-
-    user_course = user.courseType.strip().lower()
-
-    user_owns_land = user.ownsLand.strip().lower()
-
-    user_farming_type = user.farmingType.strip().lower()
-
-    user_kcc = user.hasKCC.strip().lower()
-
-    user_irrigation = user.irrigation.strip().lower()
-
-
-    # =====================================
-    # DETERMINE USER TYPE
-    # =====================================
-
-    is_student = (
-        user_occupation == "student"
-        or user.student is True
-    )
-
-    is_farmer = (
-        user_occupation == "farmer"
-    )
-
-
-    # =====================================
-    # CHECK EVERY SCHEME
-    # =====================================
-
-    for scheme in schemes:
-
-        eligibility = scheme.get("eligibility", {})
-
-        eligible = True
-
-
-        # =================================
-        # STUDENT REQUIREMENT
-        # =================================
-
-        required_student = eligibility.get("student")
-
-        if required_student is True:
-
-            if not is_student:
-                eligible = False
-
-
-        # =================================
-        # FARMER REQUIREMENT
-        # =================================
-
-        required_farmer = eligibility.get("farmer")
-
-        if required_farmer is True:
-
-            if not is_farmer:
-                eligible = False
-
-
-        # =================================
-        # AGE
-        # =================================
-
-        minimum_age = eligibility.get("minimum_age")
-
-        if minimum_age is not None:
-
-            if user.age < minimum_age:
-                eligible = False
-
-
-        maximum_age = eligibility.get("maximum_age")
-
-        if maximum_age is not None:
-
-            if user.age > maximum_age:
-                eligible = False
-
-
-        # =================================
-        # INCOME
-        # =================================
-
-        maximum_income = eligibility.get("maximum_income")
-
-        if maximum_income is not None:
-
-            if user.income > maximum_income:
-                eligible = False
-
-
-        # =================================
-        # STATE
-        # =================================
-
-        states = eligibility.get("states", [])
-
-        if states:
-
-            normalized_states = [
-                str(state).strip().lower()
-                for state in states
-            ]
-
-            if user_state not in normalized_states:
-                eligible = False
-
-
-        # =================================
-        # OCCUPATION
-        # =================================
-
-        occupations = eligibility.get("occupations", [])
-
-        if occupations:
-
-            normalized_occupations = [
-                str(occupation).strip().lower()
-                for occupation in occupations
-            ]
-
-            if user_occupation not in normalized_occupations:
-                eligible = False
-
-
-        # =================================
-        # AREA
-        # =================================
-
-        areas = eligibility.get("areas", [])
-
-        if areas:
-
-            normalized_areas = [
-                str(area).strip().lower()
-                for area in areas
-            ]
-
-            if user_area not in normalized_areas:
-                eligible = False
-
-
-        # =================================
-        # GENDER
-        # =================================
-
-        genders = eligibility.get("genders", [])
-
-        if genders:
-
-            normalized_genders = [
-                str(gender).strip().lower()
-                for gender in genders
-            ]
-
-            if user_gender not in normalized_genders:
-                eligible = False
-
-
-        # =================================
-        # STUDENT EDUCATION
-        # =================================
-
-        education_levels = eligibility.get(
-            "education_levels",
-            []
-        )
-
-        if education_levels:
-
-            normalized_education_levels = [
-                str(level).strip().lower()
-                for level in education_levels
-            ]
-
-            if user_education not in normalized_education_levels:
-                eligible = False
-
-
-        # =================================
-        # STUDENT PERCENTAGE
-        # =================================
-
-        minimum_percentage = eligibility.get(
-            "minimum_percentage"
-        )
-
-        if minimum_percentage is not None:
-
-            if user.percentage is None:
-
-                eligible = False
-
-            elif user.percentage < minimum_percentage:
-
-                eligible = False
-
-
-        # =================================
-        # STUDENT CATEGORY
-        # =================================
-
-        categories = eligibility.get(
-            "categories",
-            []
-        )
-
-        if categories:
-
-            normalized_categories = [
-                str(category).strip().lower()
-                for category in categories
-            ]
-
-            if user_category not in normalized_categories:
-                eligible = False
-
-
-        # =================================
-        # STUDENT COURSE TYPE
-        # =================================
-
-        course_types = eligibility.get(
-            "course_types",
-            []
-        )
-
-        if course_types:
-
-            normalized_course_types = [
-                str(course).strip().lower()
-                for course in course_types
-            ]
-
-            if user_course not in normalized_course_types:
-                eligible = False
-
-
-        # =================================
-        # FARMER LAND OWNERSHIP
-        # =================================
-
-        required_owns_land = eligibility.get(
-            "owns_land"
-        )
-
-        if required_owns_land is not None:
-
-            if user_owns_land != str(
-                required_owns_land
-            ).strip().lower():
-
-                eligible = False
-
-
-        # =================================
-        # FARMER LAND SIZE
-        # =================================
-
-        minimum_land_size = eligibility.get(
-            "minimum_land_size"
-        )
-
-        if minimum_land_size is not None:
-
-            if user.landSize is None:
-
-                eligible = False
-
-            elif user.landSize < minimum_land_size:
-
-                eligible = False
-
-
-        maximum_land_size = eligibility.get(
-            "maximum_land_size"
-        )
-
-        if maximum_land_size is not None:
-
-            if user.landSize is None:
-
-                eligible = False
-
-            elif user.landSize > maximum_land_size:
-
-                eligible = False
-
-
-        # =================================
-        # FARMING TYPE
-        # =================================
-
-        farming_types = eligibility.get(
-            "farming_types",
-            []
-        )
-
-        if farming_types:
-
-            normalized_farming_types = [
-                str(farming_type).strip().lower()
-                for farming_type in farming_types
-            ]
-
-            if user_farming_type not in normalized_farming_types:
-                eligible = False
-
-
-        # =================================
-        # KCC REQUIREMENT
-        # =================================
-
-        required_kcc = eligibility.get(
-            "has_kcc"
-        )
-
-        if required_kcc is not None:
-
-            if user_kcc != str(
-                required_kcc
-            ).strip().lower():
-
-                eligible = False
-
-
-        # =================================
-        # IRRIGATION REQUIREMENT
-        # =================================
-
-        required_irrigation = eligibility.get(
-            "irrigation"
-        )
-
-        if required_irrigation is not None:
-
-            if user_irrigation != str(
-                required_irrigation
-            ).strip().lower():
-
-                eligible = False
-
-
-        # =================================
-        # ADD MATCH
-        # =================================
-
-        if eligible:
-
-            matching_schemes.append(
-                {
-                    "id": scheme.get("id"),
-
-                    "name": scheme.get("name"),
-
-                    "description": scheme.get(
-                        "description"
-                    ),
-
-                    "benefits": scheme.get(
-                        "benefits"
-                    ),
-
-                    "documents": scheme.get(
-                        "documents",
-                        []
-                    ),
-
-                    "application_process": scheme.get(
-                        "application_process"
-                    ),
-
-                    "official_url": scheme.get(
-                        "official_url"
-                    ),
-
-                    "source_name": scheme.get(
-                        "source_name"
-                    ),
-
-                    "important_eligibility": scheme.get(
-                        "important_eligibility",
-                        []
-                    ),
-                }
-            )
-
-
-    # =====================================
-    # RESPONSE
-    # =====================================
-
-    return {
-        "message": "Scheme matching completed",
-
-        "total_matches": len(
-            matching_schemes
-        ),
-
-        "schemes": matching_schemes,
-    }
+import { useState } from "react";
+import "./EligibilityForm.css";
+
+function EligibilityForm({
+  onSearch,
+  isLoading,
+  selectedProfile,
+  onChangeProfile,
+}) {
+  const [form, setForm] = useState({
+    age: "",
+    state: "",
+    annualIncome: "",
+    gender: "",
+    location: "",
+
+    educationLevel: "",
+    percentage: "",
+    category: "",
+    courseType: "",
+
+    ownsLand: "",
+    landSize: "",
+    farmingType: "",
+    hasKCC: "",
+    irrigation: "",
+  });
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    onSearch(form);
+  }
+
+  if (!selectedProfile) {
+    return null;
+  }
+
+  return (
+    <section className="eligibility" id="eligibility">
+      <div className="eligibility-header">
+        <span className="section-badge">
+          STEP 2
+        </span>
+
+        <h2>
+          Tell us a little about yourself
+        </h2>
+
+        <p>
+          These details help SchemeSaathi find schemes
+          that are relevant to your profile.
+        </p>
+
+        <div className="selected-profile">
+          <span>Selected profile:</span>
+          <strong>{selectedProfile}</strong>
+
+          <button
+            type="button"
+            onClick={onChangeProfile}
+            className="change-profile-button"
+          >
+            Change
+          </button>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit}>
+
+        {/* BASIC INFORMATION */}
+
+        <div className="form-section">
+          <h3>Basic Information</h3>
+
+          <div className="form-grid">
+
+            <div className="form-field">
+              <label htmlFor="age">
+                Age
+              </label>
+
+              <input
+                id="age"
+                name="age"
+                type="number"
+                min="1"
+                max="120"
+                value={form.age}
+                onChange={handleChange}
+                placeholder="Enter your age"
+                required
+              />
+            </div>
+
+
+            <div className="form-field">
+              <label htmlFor="state">
+                State
+              </label>
+
+              <select
+                id="state"
+                name="state"
+                value={form.state}
+                onChange={handleChange}
+                required
+              >
+                <option value="">
+                  Select your state
+                </option>
+
+                <option value="Andhra Pradesh">
+                  Andhra Pradesh
+                </option>
+
+                <option value="Arunachal Pradesh">
+                  Arunachal Pradesh
+                </option>
+
+                <option value="Assam">
+                  Assam
+                </option>
+
+                <option value="Bihar">
+                  Bihar
+                </option>
+
+                <option value="Chandigarh">
+                  Chandigarh
+                </option>
+
+                <option value="Chhattisgarh">
+                  Chhattisgarh
+                </option>
+
+                <option value="Delhi">
+                  Delhi
+                </option>
+
+                <option value="Goa">
+                  Goa
+                </option>
+
+                <option value="Gujarat">
+                  Gujarat
+                </option>
+
+                <option value="Haryana">
+                  Haryana
+                </option>
+
+                <option value="Himachal Pradesh">
+                  Himachal Pradesh
+                </option>
+
+                <option value="Jammu and Kashmir">
+                  Jammu and Kashmir
+                </option>
+
+                <option value="Jharkhand">
+                  Jharkhand
+                </option>
+
+                <option value="Karnataka">
+                  Karnataka
+                </option>
+
+                <option value="Kerala">
+                  Kerala
+                </option>
+
+                <option value="Madhya Pradesh">
+                  Madhya Pradesh
+                </option>
+
+                <option value="Maharashtra">
+                  Maharashtra
+                </option>
+
+                <option value="Manipur">
+                  Manipur
+                </option>
+
+                <option value="Meghalaya">
+                  Meghalaya
+                </option>
+
+                <option value="Mizoram">
+                  Mizoram
+                </option>
+
+                <option value="Nagaland">
+                  Nagaland
+                </option>
+
+                <option value="Odisha">
+                  Odisha
+                </option>
+
+                <option value="Punjab">
+                  Punjab
+                </option>
+
+                <option value="Rajasthan">
+                  Rajasthan
+                </option>
+
+                <option value="Sikkim">
+                  Sikkim
+                </option>
+
+                <option value="Tamil Nadu">
+                  Tamil Nadu
+                </option>
+
+                <option value="Telangana">
+                  Telangana
+                </option>
+
+                <option value="Tripura">
+                  Tripura
+                </option>
+
+                <option value="Uttar Pradesh">
+                  Uttar Pradesh
+                </option>
+
+                <option value="Uttarakhand">
+                  Uttarakhand
+                </option>
+
+                <option value="West Bengal">
+                  West Bengal
+                </option>
+              </select>
+            </div>
+
+
+            <div className="form-field">
+              <label htmlFor="annualIncome">
+                Annual Family Income
+              </label>
+
+              <input
+                id="annualIncome"
+                name="annualIncome"
+                type="number"
+                min="0"
+                value={form.annualIncome}
+                onChange={handleChange}
+                placeholder="e.g. 250000"
+                required
+              />
+            </div>
+
+
+            <div className="form-field">
+              <label htmlFor="gender">
+                Gender
+              </label>
+
+              <select
+                id="gender"
+                name="gender"
+                value={form.gender}
+                onChange={handleChange}
+              >
+                <option value="">
+                  Prefer not to say
+                </option>
+
+                <option value="Male">
+                  Male
+                </option>
+
+                <option value="Female">
+                  Female
+                </option>
+
+                <option value="Other">
+                  Other
+                </option>
+              </select>
+            </div>
+
+
+            <div className="form-field">
+              <label htmlFor="location">
+                Area
+              </label>
+
+              <select
+                id="location"
+                name="location"
+                value={form.location}
+                onChange={handleChange}
+              >
+                <option value="">
+                  Select area
+                </option>
+
+                <option value="Urban">
+                  Urban
+                </option>
+
+                <option value="Rural">
+                  Rural
+                </option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+
+        {/* STUDENT SECTION */}
+
+        {selectedProfile === "Student" && (
+          <div className="form-section profile-specific">
+            <h3>Student Information</h3>
+
+            <div className="form-grid">
+
+              <div className="form-field">
+                <label htmlFor="educationLevel">
+                  Education Level
+                </label>
+
+                <select
+                  id="educationLevel"
+                  name="educationLevel"
+                  value={form.educationLevel}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select education level
+                  </option>
+
+                  <option value="School">
+                    School
+                  </option>
+
+                  <option value="12th">
+                    Class 12
+                  </option>
+
+                  <option value="Diploma">
+                    Diploma
+                  </option>
+
+                  <option value="Undergraduate">
+                    Undergraduate
+                  </option>
+
+                  <option value="Postgraduate">
+                    Postgraduate
+                  </option>
+
+                  <option value="PhD">
+                    PhD
+                  </option>
+                </select>
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="percentage">
+                  Percentage / CGPA
+                </label>
+
+                <input
+                  id="percentage"
+                  name="percentage"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value={form.percentage}
+                  onChange={handleChange}
+                  placeholder="e.g. 82"
+                />
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="category">
+                  Category
+                </label>
+
+                <select
+                  id="category"
+                  name="category"
+                  value={form.category}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select category
+                  </option>
+
+                  <option value="General">
+                    General
+                  </option>
+
+                  <option value="OBC">
+                    OBC
+                  </option>
+
+                  <option value="SC">
+                    SC
+                  </option>
+
+                  <option value="ST">
+                    ST
+                  </option>
+
+                  <option value="EWS">
+                    EWS
+                  </option>
+                </select>
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="courseType">
+                  Course Type
+                </label>
+
+                <select
+                  id="courseType"
+                  name="courseType"
+                  value={form.courseType}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select course type
+                  </option>
+
+                  <option value="Engineering">
+                    Engineering
+                  </option>
+
+                  <option value="Medical">
+                    Medical
+                  </option>
+
+                  <option value="Arts">
+                    Arts
+                  </option>
+
+                  <option value="Commerce">
+                    Commerce
+                  </option>
+
+                  <option value="Science">
+                    Science
+                  </option>
+
+                  <option value="Management">
+                    Management
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+        )}
+
+
+        {/* FARMER SECTION */}
+
+        {selectedProfile === "Farmer" && (
+          <div className="form-section profile-specific">
+            <h3>Farmer Information</h3>
+
+            <div className="form-grid">
+
+              <div className="form-field">
+                <label htmlFor="ownsLand">
+                  Do you own agricultural land?
+                </label>
+
+                <select
+                  id="ownsLand"
+                  name="ownsLand"
+                  value={form.ownsLand}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select
+                  </option>
+
+                  <option value="Yes">
+                    Yes
+                  </option>
+
+                  <option value="No">
+                    No
+                  </option>
+                </select>
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="landSize">
+                  Land Size (acres)
+                </label>
+
+                <input
+                  id="landSize"
+                  name="landSize"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={form.landSize}
+                  onChange={handleChange}
+                  placeholder="e.g. 2.5"
+                />
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="farmingType">
+                  Farming Type
+                </label>
+
+                <select
+                  id="farmingType"
+                  name="farmingType"
+                  value={form.farmingType}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select farming type
+                  </option>
+
+                  <option value="Crop">
+                    Crop Farming
+                  </option>
+
+                  <option value="Dairy">
+                    Dairy
+                  </option>
+
+                  <option value="Horticulture">
+                    Horticulture
+                  </option>
+
+                  <option value="Mixed">
+                    Mixed Farming
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+                </select>
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="hasKCC">
+                  Do you have KCC?
+                </label>
+
+                <select
+                  id="hasKCC"
+                  name="hasKCC"
+                  value={form.hasKCC}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select
+                  </option>
+
+                  <option value="Yes">
+                    Yes
+                  </option>
+
+                  <option value="No">
+                    No
+                  </option>
+                </select>
+              </div>
+
+
+              <div className="form-field">
+                <label htmlFor="irrigation">
+                  Irrigation Available
+                </label>
+
+                <select
+                  id="irrigation"
+                  name="irrigation"
+                  value={form.irrigation}
+                  onChange={handleChange}
+                >
+                  <option value="">
+                    Select
+                  </option>
+
+                  <option value="Yes">
+                    Yes
+                  </option>
+
+                  <option value="No">
+                    No
+                  </option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+        )}
+
+
+        {/* SUBMIT */}
+
+        <div className="form-actions">
+
+          <button
+            type="submit"
+            className="find-schemes-button"
+            disabled={isLoading}
+          >
+            {isLoading
+              ? "Finding Schemes..."
+              : "Find My Schemes →"}
+          </button>
+
+        </div>
+
+      </form>
+    </section>
+  );
+}
+
+export default EligibilityForm;
