@@ -5,257 +5,122 @@ import EligibilityForm from "./components/EligibilityForm.jsx";
 import ResultsSection from "./components/ResultsSection.jsx";
 import HeroSlider from "./components/HeroSlider.jsx";
 
-
 import "./App.css";
-
 
 const FIND_SCHEMES_URL =
   "https://schemesaathi-x277.onrender.com/api/find-schemes";
 
-
 function App() {
-
   // =========================================
   // APPLICATION STATE
   // =========================================
 
-  const [selectedProfile, setSelectedProfile] =
-    useState(null);
-
-  const [hasSearched, setHasSearched] =
-    useState(false);
-
-  const [isLoading, setIsLoading] =
-    useState(false);
-
-  const [error, setError] =
-    useState("");
-
-  const [apiResponse, setApiResponse] =
-    useState(null);
-
-
-  // =========================================
-  // PROFILE SELECTION
-  // =========================================
-
-  function handleProfileSelect(profile) {
-
-    console.log("Selected profile:", profile);
-
-    setSelectedProfile(profile);
-
-    // Scroll to details form
-    setTimeout(() => {
-
-      document
-        .querySelector(".eligibility")
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-
-    }, 100);
-  }
-
+  const [hasSearched, setHasSearched] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [apiResponse, setApiResponse] = useState(null);
 
   // =========================================
   // FIND SCHEMES
   // =========================================
 
   async function handleSearch(form) {
-
     setHasSearched(true);
-
     setIsLoading(true);
-
     setError("");
-
     setApiResponse(null);
-
 
     // =======================================
     // BACKEND PAYLOAD
     // =======================================
 
     const payload = {
-
       // BASIC INFORMATION
-
       age: Number(form.age),
-
-      state: form.state,
-
+      state: form.state || "",
       income: Number(form.annualIncome),
-
-      // IMPORTANT:
-      // Profile comes from WhoAreYou
-
-      occupation: selectedProfile,
-
+      occupation: form.occupation || "",
 
       // STUDENT INFORMATION
+      educationLevel: form.educationLevel || "",
 
-      educationLevel:
-        form.educationLevel || "",
+      percentage: form.percentage
+        ? Number(form.percentage)
+        : null,
 
-      percentage:
-        form.percentage
-          ? Number(form.percentage)
-          : null,
-
-      category:
-        form.category || "",
-
-      courseType:
-        form.courseType || "",
-
+      category: form.category || "",
+      courseType: form.courseType || "",
 
       // FARMER INFORMATION
+      ownsLand: form.ownsLand || "",
 
-      ownsLand:
-        form.ownsLand || "",
+      landSize: form.landSize
+        ? Number(form.landSize)
+        : null,
 
-      landSize:
-        form.landSize
-          ? Number(form.landSize)
-          : null,
-
-      farmingType:
-        form.farmingType || "",
-
-      hasKCC:
-        form.hasKCC || "",
-
-      irrigation:
-        form.irrigation || "",
-
+      farmingType: form.farmingType || "",
+      hasKCC: form.hasKCC || "",
+      irrigation: form.irrigation || "",
 
       // COMPATIBILITY
+      student: form.occupation === "Student",
 
-      student:
-        selectedProfile === "Student",
+      area: form.location || "",
 
-      area:
-        form.location || "",
-
-      gender:
-        form.gender || "Prefer not to say",
+      gender: form.gender || "Prefer not to say",
     };
 
-
-    console.log(
-      "Sending scheme request:",
-      payload
-    );
-
+    console.log("Sending scheme request:", payload);
 
     // =======================================
     // API REQUEST
     // =======================================
 
     try {
+      const response = await fetch(FIND_SCHEMES_URL, {
+        method: "POST",
 
-      const response = await fetch(
-        FIND_SCHEMES_URL,
-        {
-          method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-
-          body:
-            JSON.stringify(payload),
-        }
-      );
-
+        body: JSON.stringify(payload),
+      });
 
       if (!response.ok) {
-
         throw new Error(
           `Backend returned ${response.status}`
         );
-
       }
 
+      const data = await response.json();
 
-      const data =
-        await response.json();
-
-
-      console.log(
-        "Scheme response:",
-        data
-      );
-
+      console.log("Scheme response:", data);
 
       setApiResponse(data);
-
-    }
-
-    catch (err) {
-
-      console.error(
-        "Scheme search error:",
-        err
-      );
-
+    } catch (err) {
+      console.error("Scheme search error:", err);
 
       setError(
-        "Could not reach the SchemeSaathi backend. Make sure it is running at http://127.0.0.1:8000."
+        "Could not reach the SchemeSaathi backend. Please try again later."
       );
-
-    }
-
-    finally {
-
+    } finally {
       setIsLoading(false);
-
     }
-
   }
-
-
-  // =========================================
-  // CHANGE PROFILE
-  // =========================================
-
-  function handleChangeProfile() {
-
-    setSelectedProfile(null);
-
-    setHasSearched(false);
-
-    setApiResponse(null);
-
-    setError("");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-
-  }
-
 
   // =========================================
   // UI
   // =========================================
 
   return (
-
     <div className="app">
-
       <Navbar />
-
 
       <main>
 
-
         {/* ===================================
-            HERO
+            HERO SECTION
         =================================== */}
 
         <section className="hero">
@@ -263,28 +128,19 @@ function App() {
           <div className="hero-copy">
 
             <h1>
-
               Find government
-
               <br />
-
               schemes{" "}
-
               <span>
                 made for you.
               </span>
-
             </h1>
 
-
             <p>
-
               Share a few details about yourself.
               SchemeSaathi will match you with
               relevant government schemes.
-
             </p>
-
 
             {/* HERO BENEFITS */}
 
@@ -312,8 +168,7 @@ function App() {
 
             </div>
 
-
-            {/* HERO ACTIONS */}
+            {/* HERO BUTTONS */}
 
             <div className="hero-actions">
 
@@ -321,106 +176,69 @@ function App() {
                 type="button"
                 className="primary-button"
                 onClick={() => {
-
                   document
-                    .querySelector(".who-section")
+                    .querySelector(".eligibility")
                     ?.scrollIntoView({
                       behavior: "smooth",
+                      block: "start",
                     });
-
                 }}
               >
-
                 Get Started →
-
               </button>
-
 
               <button
                 type="button"
                 className="secondary-button"
                 onClick={() => {
-
                   document
-                    .querySelector(".who-section")
+                    .querySelector(".eligibility")
                     ?.scrollIntoView({
                       behavior: "smooth",
+                      block: "start",
                     });
-
                 }}
               >
-
                 See How It Works
-
               </button>
 
             </div>
 
           </div>
 
-
-          {/* HERO SLIDER */}
+          {/* ===================================
+              HERO SLIDER
+          =================================== */}
 
           <div className="hero-visual">
-
             <HeroSlider />
-
           </div>
 
         </section>
 
-
         {/* ===================================
-            WHO ARE YOU
-        =================================== */}
-
-        {!selectedProfile && !hasSearched && (
-
-          <WhoAreYou
-            onSelect={handleProfileSelect}
-          />
-
-        )}
-
-
-        {/* ===================================
-            DETAILS FORM
+            ELIGIBILITY FORM
         =================================== */}
 
         <EligibilityForm
-
           onSearch={handleSearch}
-
           isLoading={isLoading}
-
-          selectedProfile={selectedProfile}
-
-          onChangeProfile={handleChangeProfile}
-
         />
-
 
         {/* ===================================
             RESULTS
         =================================== */}
 
         <ResultsSection
-
           hasSearched={hasSearched}
-
           isLoading={isLoading}
-
           error={error}
-
           apiResponse={apiResponse}
-
         />
 
       </main>
-
     </div>
   );
 }
-
 
 export default App;
