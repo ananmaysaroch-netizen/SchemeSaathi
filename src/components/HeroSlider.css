@@ -1,0 +1,485 @@
+/* =========================================
+   HERO SLIDER
+========================================= */
+
+.hero-slider {
+    width: 100%;
+    height: 100%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  /* =========================================
+     MAIN CARD
+  ========================================= */
+  
+  .slider-card {
+    position: relative;
+  
+    width: 100%;
+    max-width: 620px;
+    height: 560px;
+  
+    overflow: hidden;
+  
+    border-radius: 32px;
+  
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  
+    box-shadow:
+      0 30px 80px rgba(16, 42, 67, 0.18);
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  
+    animation: sliderCardEnter 0.7s ease both;
+  
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  
+  
+  /* =========================================
+     CARD ENTER ANIMATION
+  ========================================= */
+  
+  @keyframes sliderCardEnter {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  
+  /* =========================================
+     CARD HOVER
+  ========================================= */
+  
+  .slider-card:hover {
+    transform: translateY(-5px);
+  
+    box-shadow:
+      0 40px 90px rgba(16, 42, 67, 0.23);
+  }
+  
+  
+  /* =========================================
+     DARK IMAGE OVERLAY
+  ========================================= */
+  
+  .slider-overlay {
+    position: absolute;
+  
+    inset: 0;
+  
+    z-index: 1;
+  
+    pointer-events: none;
+  
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.02) 15%,
+        rgba(0, 0, 0, 0.04) 35%,
+        rgba(0, 0, 0, 0.18) 55%,
+        rgba(0, 0, 0, 0.58) 75%,
+        rgba(0, 0, 0, 0.84) 100%
+      );
+  }
+  
+  
+  /* =========================================
+     CONTENT
+  ========================================= */
+  
+  .slider-content {
+    position: relative;
+  
+    z-index: 2;
+  
+    width: 100%;
+  
+    box-sizing: border-box;
+  
+    padding: 0 48px 105px;
+  
+    text-align: center;
+  
+    color: #ffffff;
+  
+    animation: sliderTextEnter 0.65s ease 0.12s both;
+  }
+  
+  
+  /* =========================================
+     TEXT ANIMATION
+  ========================================= */
+  
+  @keyframes sliderTextEnter {
+    from {
+      opacity: 0;
+  
+      transform: translateY(22px);
+    }
+  
+    to {
+      opacity: 1;
+  
+      transform: translateY(0);
+    }
+  }
+  
+  
+  /* =========================================
+     TITLE
+  ========================================= */
+  
+  .slider-content h3 {
+    margin: 0 0 10px;
+  
+    font-size: 32px;
+  
+    line-height: 1.2;
+  
+    font-weight: 800;
+  
+    letter-spacing: -0.7px;
+  
+    color: #ffffff;
+  
+    text-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.4);
+  }
+  
+  
+  /* =========================================
+     DESCRIPTION
+  ========================================= */
+  
+  .slider-content p {
+    max-width: 450px;
+  
+    margin: 0 auto;
+  
+    font-size: 16px;
+  
+    line-height: 1.55;
+  
+    color: rgba(255, 255, 255, 0.96);
+  
+    text-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  
+  
+  /* =========================================
+     CONTROLS
+  ========================================= */
+  
+  .slider-controls {
+    position: absolute;
+  
+    left: 0;
+    right: 0;
+    bottom: 28px;
+  
+    z-index: 3;
+  
+    display: flex;
+  
+    align-items: center;
+    justify-content: center;
+  
+    gap: 18px;
+  
+    animation: sliderControlsEnter 0.5s ease 0.2s both;
+  }
+  
+  
+  @keyframes sliderControlsEnter {
+    from {
+      opacity: 0;
+    }
+  
+    to {
+      opacity: 1;
+    }
+  }
+  
+  
+  /* =========================================
+     ARROWS
+  ========================================= */
+  
+  .slider-arrow {
+    appearance: none;
+    -webkit-appearance: none;
+  
+    width: 46px;
+    height: 46px;
+  
+    display: flex;
+  
+    align-items: center;
+    justify-content: center;
+  
+    padding: 0;
+  
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  
+    border-radius: 50%;
+  
+    background: rgba(255, 255, 255, 0.96);
+  
+    color: #173b75;
+  
+    font-size: 20px;
+  
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 8px 25px rgba(0, 0, 0, 0.18);
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  
+  /* Arrow hover */
+  
+  .slider-arrow:hover {
+    transform: scale(1.1);
+  
+    background: #ffffff;
+  
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+  
+  
+  /* Arrow click */
+  
+  .slider-arrow:active {
+    transform: scale(0.94);
+  }
+  
+  
+  /* Focus */
+  
+  .slider-arrow:focus {
+    outline: none;
+  }
+  
+  .slider-arrow:focus-visible {
+    outline: 2px solid #159a83;
+  
+    outline-offset: 4px;
+  }
+  
+  
+  /* =========================================
+     DOTS
+  ========================================= */
+  
+  .slider-dots {
+    display: flex;
+  
+    align-items: center;
+    justify-content: center;
+  
+    gap: 8px;
+  }
+  
+  
+  /* Normal dot */
+  
+  .slider-dot {
+    appearance: none;
+    -webkit-appearance: none;
+  
+    width: 8px;
+    height: 8px;
+  
+    padding: 0;
+  
+    border: none;
+  
+    border-radius: 20px;
+  
+    background: rgba(255, 255, 255, 0.65);
+  
+    cursor: pointer;
+  
+    transition:
+      width 0.3s ease,
+      background 0.3s ease,
+      transform 0.25s ease;
+  }
+  
+  
+  /* Dot hover */
+  
+  .slider-dot:hover {
+    transform: scale(1.2);
+  
+    background: #ffffff;
+  }
+  
+  
+  /* Active dot */
+  
+  .slider-dot.active {
+    width: 26px;
+  
+    background: #159a83;
+  }
+  
+  
+  /* Dot focus */
+  
+  .slider-dot:focus {
+    outline: none;
+  }
+  
+  .slider-dot:focus-visible {
+    outline: 2px solid #159a83;
+  
+    outline-offset: 4px;
+  }
+  
+  
+  /* =========================================
+     TABLET
+  ========================================= */
+  
+  @media (max-width: 1000px) {
+  
+    .slider-card {
+      max-width: 540px;
+  
+      height: 500px;
+  
+      border-radius: 28px;
+    }
+  
+    .slider-content {
+      padding-left: 35px;
+      padding-right: 35px;
+      padding-bottom: 100px;
+    }
+  
+    .slider-content h3 {
+      font-size: 29px;
+    }
+  
+    .slider-content p {
+      font-size: 15px;
+    }
+  }
+  
+  
+  /* =========================================
+     MOBILE
+  ========================================= */
+  
+  @media (max-width: 600px) {
+  
+    .hero-slider {
+      padding: 15px;
+  
+      box-sizing: border-box;
+    }
+  
+    .slider-card {
+      height: 430px;
+  
+      border-radius: 24px;
+    }
+  
+    .slider-content {
+      padding-left: 22px;
+      padding-right: 22px;
+      padding-bottom: 90px;
+    }
+  
+    .slider-content h3 {
+      font-size: 24px;
+    }
+  
+    .slider-content p {
+      font-size: 14px;
+    }
+  
+    .slider-controls {
+      bottom: 22px;
+  
+      gap: 14px;
+    }
+  
+    .slider-arrow {
+      width: 42px;
+      height: 42px;
+  
+      font-size: 18px;
+    }
+  }
+  
+  
+  /* =========================================
+     SMALL PHONES
+  ========================================= */
+  
+  @media (max-width: 420px) {
+  
+    .slider-card {
+      height: 390px;
+  
+      border-radius: 22px;
+    }
+  
+    .slider-content h3 {
+      font-size: 21px;
+    }
+  
+    .slider-content p {
+      font-size: 13px;
+    }
+  
+    .slider-arrow {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  
+  
+  /* =========================================
+     REDUCED MOTION
+  ========================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    .slider-card,
+    .slider-content,
+    .slider-controls {
+      animation: none;
+      transition: none;
+    }
+  }

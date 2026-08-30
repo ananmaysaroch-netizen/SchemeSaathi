@@ -1,0 +1,1080 @@
+/* =========================================
+   SchemeSaathi - Main App Styling
+   Step 2: Hero Section
+   ========================================= */
+
+   * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    font-family:
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  
+    background: #f5f9f8;
+    color: #102a43;
+  }
+  
+  
+  /* =========================================
+     MAIN APP
+     ========================================= */
+  
+  #root {
+    min-height: 100vh;
+  }
+  
+  main {
+    width: 100%;
+  }
+  
+  
+  /* =========================================
+     HERO
+     ========================================= */
+  
+  main > header {
+    position: relative;
+  
+    width: 100%;
+    min-height: 470px;
+  
+    display: flex;
+    align-items: center;
+  
+    overflow: hidden;
+  
+    background:
+      radial-gradient(
+        circle at 82% 35%,
+        rgba(224, 247, 239, 0.9) 0,
+        rgba(224, 247, 239, 0.45) 180px,
+        transparent 360px
+      ),
+      linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #f8fbff 52%,
+        #eef9f5 100%
+      );
+  
+    border-bottom: 1px solid #e5eeee;
+  }
+  
+  
+  /* Decorative background shapes */
+  
+  main > header::before {
+    content: "";
+  
+    position: absolute;
+  
+    width: 420px;
+    height: 420px;
+  
+    right: -150px;
+    top: -130px;
+  
+    border-radius: 50%;
+  
+    background: rgba(21, 154, 131, 0.06);
+  
+    pointer-events: none;
+  }
+  
+  main > header::after {
+    content: "";
+  
+    position: absolute;
+  
+    width: 280px;
+    height: 280px;
+  
+    right: 18%;
+    bottom: -180px;
+  
+    border-radius: 50%;
+  
+    background: rgba(245, 166, 35, 0.07);
+  
+    pointer-events: none;
+  }
+  
+  
+  /* =========================================
+     HERO CONTENT
+     ========================================= */
+  
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  
+    width: min(1180px, calc(100% - 48px));
+  
+    margin: 0 auto;
+  
+    padding: 70px 0 80px;
+  
+    max-width: 1180px;
+  }
+  
+  
+  /* =========================================
+     HERO HEADING
+     ========================================= */
+  
+  .hero-copy h1 {
+    max-width: 650px;
+  
+    margin: 0 0 22px;
+  
+    font-size: clamp(42px, 5vw, 68px);
+  
+    line-height: 1.04;
+  
+    letter-spacing: -2.5px;
+  
+    font-weight: 800;
+  
+    color: #102a43;
+  }
+  
+  
+  /* First part of heading */
+  
+  .hero-copy h1 {
+    text-wrap: balance;
+  }
+  
+  
+  /* Highlight text */
+  
+  .hero-copy h1 span {
+    color: #159a83;
+  }
+  
+  
+  /* =========================================
+     HERO DESCRIPTION
+     ========================================= */
+  
+  .hero-copy > p {
+    max-width: 590px;
+  
+    margin: 0 0 32px;
+  
+    font-size: 18px;
+  
+    line-height: 1.65;
+  
+    color: #526a7f;
+  }
+  
+  
+  /* =========================================
+     HERO ACTION AREA
+     ========================================= */
+  
+  .hero-copy .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  
+    margin-top: 28px;
+  }
+  
+  
+  /* Primary button */
+  
+  .hero-copy button,
+  .hero-copy .primary-button {
+    min-height: 50px;
+  
+    padding: 0 27px;
+  
+    border: none;
+    border-radius: 12px;
+  
+    background: #173b75;
+  
+    color: #ffffff;
+  
+    font-size: 15px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 8px 20px rgba(23, 59, 117, 0.18);
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .hero-copy button:hover,
+  .hero-copy .primary-button:hover {
+    background: #12305f;
+  
+    transform: translateY(-2px);
+  
+    box-shadow:
+      0 12px 26px rgba(23, 59, 117, 0.24);
+  }
+  
+  
+  /* =========================================
+     HERO VISUAL
+     ========================================= */
+  
+  .hero-visual {
+    position: absolute;
+  
+    z-index: 1;
+  
+    right: 4%;
+    bottom: 0;
+  
+    width: min(47vw, 570px);
+    height: 390px;
+  
+    pointer-events: none;
+  }
+  
+  
+  /*
+     If there is an image inside hero-visual,
+     make it fit beautifully.
+  */
+  
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+  
+    object-fit: contain;
+  
+    object-position: center bottom;
+  }
+  
+  
+  /* =========================================
+     BENEFIT POINTS
+     ========================================= */
+  
+  .hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+  
+    gap: 16px 30px;
+  
+    max-width: 600px;
+  
+    margin-top: 25px;
+  }
+  
+  .hero-benefit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  
+    font-size: 14px;
+    font-weight: 600;
+  
+    color: #526a7f;
+  }
+  
+  .hero-benefit::before {
+    content: "✓";
+  
+    width: 22px;
+    height: 22px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 50%;
+  
+    background: #e4f7f1;
+  
+    color: #159a83;
+  
+    font-size: 13px;
+    font-weight: 800;
+  }
+  
+  
+  /* =========================================
+     ELIGIBILITY FORM SECTION
+     ========================================= */
+  
+  .eligibility {
+    position: relative;
+    z-index: 5;
+  
+    width: min(1120px, calc(100% - 40px));
+  
+    margin: -35px auto 60px;
+  
+    padding: 38px 42px;
+  
+    background: #ffffff;
+  
+    border: 1px solid #e1ebeb;
+  
+    border-radius: 24px;
+  
+    box-shadow:
+      0 18px 50px rgba(16, 42, 67, 0.09);
+  }
+  
+  
+  /* =========================================
+     FORM HEADER
+     ========================================= */
+  
+  .eligibility-header {
+    margin-bottom: 28px;
+  }
+  
+  .eligibility-header h2 {
+    margin: 0 0 8px;
+  
+    font-size: 28px;
+  
+    letter-spacing: -0.6px;
+  
+    color: #102a43;
+  }
+  
+  .eligibility-header p {
+    margin: 0;
+  
+    color: #60758a;
+  
+    font-size: 15px;
+  
+    line-height: 1.6;
+  }
+  
+  
+  /* =========================================
+     RESULTS SECTION
+     ========================================= */
+  
+  .results-section {
+    width: min(1120px, calc(100% - 40px));
+  
+    margin: 0 auto 70px;
+  
+    padding: 40px;
+  
+    background: #ffffff;
+  
+    border: 1px solid #e1ebeb;
+  
+    border-radius: 24px;
+  
+    box-shadow:
+      0 14px 40px rgba(16, 42, 67, 0.07);
+  }
+  
+  .results-section h2 {
+    margin-top: 0;
+  
+    color: #102a43;
+  
+    font-size: 30px;
+  
+    letter-spacing: -0.7px;
+  }
+  
+  .results-section p {
+    color: #526a7f;
+  
+    line-height: 1.7;
+  }
+  
+  
+  /* =========================================
+     MOBILE
+     ========================================= */
+  
+  @media (max-width: 900px) {
+  
+    main > header {
+      min-height: 430px;
+    }
+  
+    .hero-copy {
+      width: calc(100% - 36px);
+  
+      padding: 60px 0;
+    }
+  
+    .hero-copy h1 {
+      max-width: 600px;
+  
+      font-size: clamp(38px, 7vw, 54px);
+    }
+  
+    .hero-visual {
+      opacity: 0.25;
+  
+      right: -80px;
+  
+      width: 500px;
+    }
+  
+    .eligibility {
+      width: calc(100% - 30px);
+  
+      padding: 30px;
+    }
+  
+    .results-section {
+      width: calc(100% - 30px);
+  
+      padding: 30px;
+    }
+  }
+  
+  
+  /* =========================================
+     SMALL MOBILE
+     ========================================= */
+  
+  @media (max-width: 600px) {
+  
+    main > header {
+      min-height: 500px;
+    }
+  
+    .hero-copy {
+      width: calc(100% - 28px);
+  
+      padding: 55px 0 80px;
+    }
+  
+    .hero-copy h1 {
+      font-size: 40px;
+  
+      line-height: 1.08;
+  
+      letter-spacing: -1.5px;
+    }
+  
+    .hero-copy > p {
+      font-size: 16px;
+    }
+  
+    .hero-benefits {
+      flex-direction: column;
+  
+      gap: 11px;
+    }
+  
+    .hero-copy .hero-actions {
+      flex-direction: column;
+  
+      align-items: flex-start;
+    }
+  
+    .hero-visual {
+      display: none;
+    }
+  
+    .eligibility {
+      width: calc(100% - 20px);
+  
+      margin-top: -25px;
+  
+      padding: 24px 20px;
+  
+      border-radius: 18px;
+    }
+  
+    .eligibility-header h2 {
+      font-size: 24px;
+    }
+  
+    .results-section {
+      width: calc(100% - 20px);
+  
+      padding: 24px 20px;
+  
+      border-radius: 18px;
+    }
+  }
+  /* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hero {
+  position: relative;
+
+  width: 100%;
+  min-height: 560px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  padding: 70px 6% 100px;
+
+  background:
+    radial-gradient(
+      circle at 80% 45%,
+      rgba(21, 154, 131, 0.12),
+      transparent 330px
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f7fbff 55%,
+      #edf9f4 100%
+    );
+}
+
+
+/* =========================================
+   HERO LEFT SIDE
+   ========================================= */
+
+.hero-copy {
+  position: relative;
+  z-index: 5;
+
+  width: 52%;
+  max-width: 700px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 24px;
+
+  font-size: clamp(46px, 5vw, 70px);
+
+  line-height: 1.05;
+
+  letter-spacing: -2.5px;
+
+  font-weight: 800;
+
+  color: #102a43;
+}
+
+.hero-copy h1 span {
+  color: #159a83;
+}
+
+.hero-copy > p {
+  max-width: 600px;
+
+  margin: 0;
+
+  font-size: 18px;
+
+  line-height: 1.65;
+
+  color: #526a7f;
+}
+
+
+/* =========================================
+   BENEFITS
+   ========================================= */
+
+.hero-benefits {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px 25px;
+
+  max-width: 560px;
+
+  margin-top: 28px;
+}
+
+.hero-benefit {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #526a7f;
+}
+
+.hero-benefit::before {
+  content: "✓";
+
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e2f6ef;
+
+  color: #159a83;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+   ========================================= */
+
+.hero-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 32px;
+}
+
+.primary-button {
+  min-height: 50px;
+
+  padding: 0 25px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background: #173b75;
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(23, 59, 117, 0.18);
+
+  transition: 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+
+  background: #12305f;
+}
+
+
+.secondary-button {
+  min-height: 50px;
+
+  padding: 0 20px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #102a43;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  color: #159a83;
+}
+
+
+/* =========================================
+   HERO SLIDER AREA
+   ========================================= */
+
+.hero-visual {
+  position: absolute;
+
+  z-index: 3;
+
+  right: 4%;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 43%;
+
+  max-width: 540px;
+
+  height: 430px;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+  .hero {
+    min-height: auto;
+
+    padding: 60px 30px 80px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .hero-copy h1 {
+    font-size: 52px;
+  }
+
+  .hero-visual {
+    position: relative;
+
+    right: auto;
+    top: auto;
+
+    transform: none;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    height: auto;
+
+    margin: 50px auto 0;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 50px 20px 70px;
+
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .hero-copy h1 {
+    font-size: 42px;
+
+    letter-spacing: -1.5px;
+  }
+
+  .hero-copy > p {
+    font-size: 16px;
+  }
+
+  .hero-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .hero-visual {
+    width: 100%;
+
+    margin-top: 35px;
+  }
+}
+/* =========================================
+   HERO ALIGNMENT FIX
+   ========================================= */
+
+   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
+    align-items: center;
+    column-gap: 60px;
+  
+    padding-left: max(60px, 7vw);
+    padding-right: max(60px, 7vw);
+  }
+  
+  .hero-copy {
+    width: 100%;
+    max-width: 650px;
+  }
+  
+  .hero-visual {
+    position: relative;
+  
+    right: auto;
+    top: auto;
+  
+    transform: none;
+  
+    width: 100%;
+    max-width: 520px;
+    height: 430px;
+  }
+  
+  
+  /* Tablet */
+  
+  @media (max-width: 1000px) {
+    .hero {
+      grid-template-columns: 1fr 400px;
+      column-gap: 30px;
+  
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  
+    .hero-copy h1 {
+      font-size: 48px;
+    }
+  }
+  
+  
+  /* Mobile */
+  
+  @media (max-width: 800px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+  
+      align-items: stretch;
+  
+      gap: 40px;
+  
+      padding: 55px 25px 70px;
+    }
+  
+    .hero-copy {
+      max-width: 700px;
+    }
+  
+    .hero-visual {
+      width: 100%;
+      max-width: 520px;
+  
+      margin: 0 auto;
+    }
+  }
+  /* =========================================
+   SCHEME SAATHI - HERO ANIMATIONS
+========================================= */
+
+/* Hero starts slightly invisible */
+.hero-copy {
+  animation: heroFadeUp 0.8s ease-out both;
+}
+
+
+/* Heading comes in first */
+.hero-copy h1 {
+  animation: heroTitle 0.9s ease-out both;
+  animation-delay: 0.1s;
+}
+
+
+/* Description follows */
+.hero-copy > p {
+  animation: heroFadeUp 0.8s ease-out both;
+  animation-delay: 0.3s;
+}
+
+
+/* Benefits appear after description */
+.hero-benefits {
+  animation: heroFadeUp 0.8s ease-out both;
+  animation-delay: 0.45s;
+}
+
+
+/* Buttons appear last */
+.hero-actions {
+  animation: heroFadeUp 0.8s ease-out both;
+  animation-delay: 0.6s;
+}
+
+
+/* Slider comes from the right */
+.hero-visual {
+  animation: heroSliderIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.25s;
+}
+
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes heroFadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes heroTitle {
+
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes heroSliderIn {
+
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   FLOATING HERO SLIDER
+========================================= */
+
+.hero-visual {
+  animation:
+    heroSliderIn 1s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroFloat 5s ease-in-out 1.2s infinite;
+}
+
+
+@keyframes heroFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+
+/* =========================================
+   BUTTON MICRO INTERACTION
+========================================= */
+
+.primary-button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px) scale(1.02);
+
+  box-shadow:
+    0 14px 30px rgba(23, 59, 117, 0.25);
+}
+
+.primary-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+
+/* =========================================
+   BENEFIT CHECK ANIMATION
+========================================= */
+
+.hero-benefit {
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-benefit:hover {
+  transform: translateX(5px);
+  color: #159a83;
+}
+
+.hero-benefit::before {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero-benefit:hover::before {
+  transform: scale(1.12);
+
+  box-shadow:
+    0 4px 12px rgba(21, 154, 131, 0.18);
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-copy,
+  .hero-copy h1,
+  .hero-copy > p,
+  .hero-benefits,
+  .hero-actions,
+  .hero-visual {
+    animation: none;
+  }
+
+  .primary-button,
+  .hero-benefit {
+    transition: none;
+  }
+}

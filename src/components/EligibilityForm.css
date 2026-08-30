@@ -1,0 +1,955 @@
+/* =========================================================
+   SCHEME SAATHI — PREMIUM ELIGIBILITY FORM
+   ========================================================= */
+
+   .eligibility {
+    position: relative;
+    width: min(1080px, calc(100% - 40px));
+    margin: 85px auto 100px;
+    padding: 52px 58px 60px;
+  
+    box-sizing: border-box;
+  
+    background:
+      linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f9fcfb 65%,
+        #f4faf8 100%
+      );
+  
+    border: 1px solid rgba(214, 230, 226, 0.9);
+    border-radius: 30px;
+  
+    box-shadow:
+      0 20px 60px rgba(16, 42, 67, 0.09),
+      0 4px 14px rgba(16, 42, 67, 0.04);
+  
+    overflow: hidden;
+  
+    animation: formAppear 0.7s ease both;
+  }
+  
+  
+  /* =========================================================
+     DECORATIVE BLOBS
+     ========================================================= */
+  
+  .eligibility::before {
+    content: "";
+  
+    position: absolute;
+  
+    width: 360px;
+    height: 360px;
+  
+    top: -230px;
+    right: -130px;
+  
+    border-radius: 50%;
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(21, 154, 131, 0.12),
+        rgba(21, 154, 131, 0)
+      );
+  
+    pointer-events: none;
+  }
+  
+  
+  .eligibility::after {
+    content: "";
+  
+    position: absolute;
+  
+    width: 280px;
+    height: 280px;
+  
+    bottom: -190px;
+    left: -130px;
+  
+    border-radius: 50%;
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(245, 166, 35, 0.10),
+        rgba(245, 166, 35, 0)
+      );
+  
+    pointer-events: none;
+  }
+  
+  
+  /* =========================================================
+     TOP NAVIGATION
+     ========================================================= */
+  
+  .form-top-row {
+    position: relative;
+    z-index: 5;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    margin-bottom: 34px;
+  }
+  
+  
+  .form-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  
+    padding: 8px 0;
+  
+    border: none;
+    background: transparent;
+  
+    color: #159a83;
+  
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  
+  .form-back-button:hover {
+    color: #0c7d69;
+    transform: translateX(-4px);
+  }
+  
+  
+  .form-back-button:active {
+    transform: translateX(-6px) scale(0.98);
+  }
+  
+  
+  .form-step {
+    display: inline-flex;
+    align-items: center;
+  
+    padding: 7px 13px;
+  
+    border: 1px solid #d4eee7;
+    border-radius: 999px;
+  
+    background: #edf9f6;
+  
+    color: #159a83;
+  
+    font-size: 10px;
+    font-weight: 800;
+  
+    letter-spacing: 1.5px;
+  }
+  
+  
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  
+  .profile-heading {
+    position: relative;
+    z-index: 3;
+  
+    display: flex;
+    align-items: center;
+  
+    gap: 18px;
+  
+    margin-bottom: 17px;
+  }
+  
+  
+  .profile-heading-icon {
+    position: relative;
+  
+    width: 68px;
+    height: 68px;
+  
+    flex-shrink: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 20px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        #e8f8f3,
+        #ffffff
+      );
+  
+    border: 1px solid #d8ebe6;
+  
+    box-shadow:
+      0 10px 28px rgba(16, 42, 67, 0.08);
+  
+    font-size: 34px;
+  
+    animation: profileFloat 3.5s ease-in-out infinite;
+  }
+  
+  
+  .profile-heading-icon::after {
+    content: "";
+  
+    position: absolute;
+  
+    inset: -5px;
+  
+    border: 1px solid rgba(21, 154, 131, 0.08);
+  
+    border-radius: 24px;
+  
+    pointer-events: none;
+  }
+  
+  
+  .form-profile-label {
+    display: block;
+  
+    margin-bottom: 5px;
+  
+    color: #159a83;
+  
+    font-size: 10px;
+    font-weight: 800;
+  
+    letter-spacing: 2px;
+  }
+  
+  
+  .eligibility-header h2 {
+    margin: 0;
+  
+    color: #102a43;
+  
+    font-size: 37px;
+    font-weight: 800;
+  
+    line-height: 1.15;
+  
+    letter-spacing: -1.1px;
+  }
+  
+  
+  .eligibility-header > p {
+    position: relative;
+    z-index: 2;
+  
+    max-width: 700px;
+  
+    margin: 0 0 28px 86px;
+  
+    color: #62788b;
+  
+    font-size: 15px;
+  
+    line-height: 1.7;
+  }
+  
+  
+  /* =========================================================
+     PROGRESS
+     ========================================================= */
+  
+  .form-progress {
+    position: relative;
+    z-index: 3;
+  
+    margin: 0 0 40px 86px;
+  }
+  
+  
+  .progress-track {
+    position: relative;
+  
+    width: 100%;
+    max-width: 650px;
+  
+    height: 6px;
+  
+    overflow: hidden;
+  
+    border-radius: 999px;
+  
+    background: #e5efed;
+  }
+  
+  
+  .progress-fill {
+    width: 50%;
+    height: 100%;
+  
+    border-radius: inherit;
+  
+    background:
+      linear-gradient(
+        90deg,
+        #159a83,
+        #26b79f
+      );
+  
+    box-shadow:
+      0 2px 8px rgba(21, 154, 131, 0.25);
+  
+    animation: progressIn 1s ease both;
+  }
+  
+  
+  .form-progress span {
+    display: block;
+  
+    margin-top: 8px;
+  
+    color: #8a9ba8;
+  
+    font-size: 11px;
+    font-weight: 600;
+  }
+  
+  
+  /* =========================================================
+     FORM
+     ========================================================= */
+  
+  .eligibility-form {
+    position: relative;
+    z-index: 4;
+  }
+  
+  
+  /* =========================================================
+     FORM GRID
+     ========================================================= */
+  
+  .form-grid {
+    display: grid;
+  
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  
+    gap: 25px 26px;
+  }
+  
+  
+  /* =========================================================
+     FORM FIELDS
+     ========================================================= */
+  
+  .form-field {
+    position: relative;
+  
+    display: flex;
+    flex-direction: column;
+  
+    gap: 9px;
+  
+    min-width: 0;
+  }
+  
+  
+  .form-field-label {
+    color: #173b59;
+  
+    font-size: 13px;
+    font-weight: 750;
+  
+    line-height: 1.4;
+  }
+  
+  
+  /* =========================================================
+     INPUTS
+     ========================================================= */
+  
+  .form-field input,
+  .form-field select {
+    width: 100%;
+    min-height: 55px;
+  
+    box-sizing: border-box;
+  
+    padding: 0 17px;
+  
+    border: 1px solid #d7e5e3;
+    border-radius: 14px;
+  
+    background: rgba(255, 255, 255, 0.92);
+  
+    color: #173b59;
+  
+    font-family: inherit;
+    font-size: 14px;
+  
+    outline: none;
+  
+    box-shadow:
+      0 2px 8px rgba(16, 42, 67, 0.025);
+  
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+  
+  
+  .form-field input:hover,
+  .form-field select:hover {
+    border-color: #b7d7d0;
+  
+    background: #ffffff;
+  }
+  
+  
+  .form-field input:focus,
+  .form-field select:focus {
+    border-color: #159a83;
+  
+    background: #ffffff;
+  
+    box-shadow:
+      0 0 0 4px rgba(21, 154, 131, 0.09),
+      0 8px 20px rgba(16, 42, 67, 0.05);
+  
+    transform: translateY(-2px);
+  }
+  
+  
+  .form-field input::placeholder {
+    color: #9aaab5;
+  }
+  
+  
+  /* =========================================================
+     SELECT
+     ========================================================= */
+  
+  .form-field select {
+    cursor: pointer;
+  }
+  
+  
+  /* =========================================================
+     NUMBER INPUT
+     ========================================================= */
+  
+  .form-field input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  
+  
+  .form-field input[type="number"]::-webkit-inner-spin-button,
+  .form-field input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.55;
+  }
+  
+  
+  /* =========================================================
+     CONDITIONAL SECTIONS
+     ========================================================= */
+  
+  .conditional-section {
+    position: relative;
+  
+    margin-top: 42px;
+  
+    padding: 32px;
+  
+    border: 1px solid #d9eae6;
+  
+    border-radius: 23px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        #f0faf7,
+        #ffffff
+      );
+  
+    box-shadow:
+      0 8px 28px rgba(16, 42, 67, 0.045);
+  
+    animation:
+      conditionalAppear
+      0.55s
+      cubic-bezier(0.22, 1, 0.36, 1)
+      both;
+  }
+  
+  
+  /* TOP ACCENT */
+  
+  .conditional-section::before {
+    content: "";
+  
+    position: absolute;
+  
+    top: 0;
+    left: 30px;
+    right: 30px;
+  
+    height: 3px;
+  
+    border-radius: 0 0 8px 8px;
+  
+    background:
+      linear-gradient(
+        90deg,
+        #159a83,
+        #40c1aa,
+        transparent
+      );
+  }
+  
+  
+  /* =========================================================
+     CONDITIONAL HEADING
+     ========================================================= */
+  
+  .conditional-heading {
+    margin-bottom: 27px;
+  }
+  
+  
+  .section-label {
+    display: inline-block;
+  
+    margin-bottom: 7px;
+  
+    color: #159a83;
+  
+    font-size: 9px;
+    font-weight: 800;
+  
+    letter-spacing: 2px;
+  }
+  
+  
+  .conditional-heading h3 {
+    margin: 0 0 8px;
+  
+    color: #102a43;
+  
+    font-size: 24px;
+    font-weight: 800;
+  
+    letter-spacing: -0.5px;
+  }
+  
+  
+  .conditional-heading p {
+    max-width: 680px;
+  
+    margin: 0;
+  
+    color: #667d8f;
+  
+    font-size: 13px;
+  
+    line-height: 1.65;
+  }
+  
+  
+  /* =========================================================
+     FARMER SECTION
+     ========================================================= */
+  
+  .conditional-section:has(#ownsLand) {
+    background:
+      linear-gradient(
+        145deg,
+        #f0faf5,
+        #ffffff
+      );
+  }
+  
+  
+  /* =========================================================
+     SUBMIT BUTTON
+     ========================================================= */
+  
+  .eligibility-submit {
+    position: relative;
+    z-index: 5;
+  
+    width: 100%;
+    min-height: 59px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    margin-top: 38px;
+  
+    overflow: hidden;
+  
+    border: none;
+    border-radius: 15px;
+  
+    background:
+      linear-gradient(
+        135deg,
+        #173f78,
+        #235895
+      );
+  
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+  
+    letter-spacing: 0.1px;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 12px 28px rgba(23, 63, 120, 0.20);
+  
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      filter 0.25s ease;
+  }
+  
+  
+  .eligibility-submit::before {
+    content: "";
+  
+    position: absolute;
+  
+    inset: 0;
+  
+    background:
+      linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.16) 48%,
+        transparent 72%
+      );
+  
+    transform: translateX(-120%);
+  
+    transition: transform 0.7s ease;
+  }
+  
+  
+  .eligibility-submit:hover {
+    transform: translateY(-3px);
+  
+    box-shadow:
+      0 17px 36px rgba(23, 63, 120, 0.27);
+  
+    filter: brightness(1.04);
+  }
+  
+  
+  .eligibility-submit:hover::before {
+    transform: translateX(120%);
+  }
+  
+  
+  .eligibility-submit:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+  
+  
+  .eligibility-submit:disabled {
+    cursor: wait;
+  
+    opacity: 0.75;
+  
+    transform: none;
+  
+    box-shadow:
+      0 8px 20px rgba(23, 63, 120, 0.12);
+  }
+  
+  
+  /* =========================================================
+     LOADING SPINNER
+     ========================================================= */
+  
+  .eligibility-submit:disabled::after {
+    content: "";
+  
+    width: 16px;
+    height: 16px;
+  
+    margin-right: 10px;
+  
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+  
+    border-radius: 50%;
+  
+    animation: spinner 0.7s linear infinite;
+  }
+  
+  
+  /* =========================================================
+     FOCUS ACCESSIBILITY
+     ========================================================= */
+  
+  .form-back-button:focus-visible,
+  .eligibility-submit:focus-visible {
+    outline: 3px solid rgba(21, 154, 131, 0.25);
+    outline-offset: 4px;
+  }
+  
+  
+  .form-field input:focus-visible,
+  .form-field select:focus-visible {
+    outline: none;
+  }
+  
+  
+  /* =========================================================
+     ANIMATIONS
+     ========================================================= */
+  
+  @keyframes formAppear {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  
+  @keyframes conditionalAppear {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  
+  @keyframes profileFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+  
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  
+  
+  @keyframes progressIn {
+    from {
+      width: 0;
+    }
+  
+    to {
+      width: 50%;
+    }
+  }
+  
+  
+  @keyframes spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  
+  /* =========================================================
+     TABLET
+     ========================================================= */
+  
+  @media (max-width: 900px) {
+  
+    .eligibility {
+      width: min(92%, 720px);
+  
+      padding: 45px 40px 50px;
+    }
+  
+  
+    .eligibility-header > p,
+    .form-progress {
+      margin-left: 0;
+    }
+  
+  
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  
+  }
+  
+  
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+  
+  @media (max-width: 600px) {
+  
+    .eligibility {
+      width: calc(100% - 24px);
+  
+      margin: 55px auto 70px;
+  
+      padding: 30px 20px 35px;
+  
+      border-radius: 22px;
+    }
+  
+  
+    .form-top-row {
+      margin-bottom: 28px;
+    }
+  
+  
+    .form-step {
+      padding: 6px 9px;
+  
+      font-size: 8px;
+  
+      letter-spacing: 1px;
+    }
+  
+  
+    .form-back-button {
+      font-size: 13px;
+    }
+  
+  
+    .profile-heading {
+      gap: 13px;
+    }
+  
+  
+    .profile-heading-icon {
+      width: 55px;
+      height: 55px;
+  
+      border-radius: 16px;
+  
+      font-size: 27px;
+    }
+  
+  
+    .form-profile-label {
+      font-size: 8px;
+  
+      letter-spacing: 1.5px;
+    }
+  
+  
+    .eligibility-header h2 {
+      font-size: 27px;
+  
+      letter-spacing: -0.7px;
+    }
+  
+  
+    .eligibility-header > p {
+      margin: 12px 0 25px;
+  
+      font-size: 13px;
+    }
+  
+  
+    .form-progress {
+      margin-bottom: 32px;
+    }
+  
+  
+    .conditional-section {
+      margin-top: 32px;
+  
+      padding: 25px 18px;
+  
+      border-radius: 19px;
+    }
+  
+  
+    .conditional-section::before {
+      left: 20px;
+      right: 20px;
+    }
+  
+  
+    .conditional-heading h3 {
+      font-size: 21px;
+    }
+  
+  
+    .conditional-heading p {
+      font-size: 12.5px;
+    }
+  
+  
+    .form-field input,
+    .form-field select {
+      min-height: 52px;
+  
+      font-size: 14px;
+    }
+  
+  
+    .form-field-label {
+      font-size: 13px;
+    }
+  
+  
+    .eligibility-submit {
+      min-height: 56px;
+  
+      margin-top: 30px;
+  
+      font-size: 14px;
+    }
+  
+  }
+  
+  
+  /* =========================================================
+     REDUCED MOTION
+     ========================================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    .eligibility,
+    .conditional-section,
+    .profile-heading-icon,
+    .progress-fill {
+      animation: none;
+    }
+  
+    .eligibility-submit,
+    .form-field input,
+    .form-field select,
+    .form-back-button {
+      transition: none;
+    }
+  
+  }

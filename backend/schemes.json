@@ -1,0 +1,329 @@
+{
+  "schemes": [
+    {
+      "id": "pm-usp-csss",
+      "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students",
+      "description": "A merit-based scholarship providing financial assistance to eligible students pursuing higher education.",
+      "benefits": "Financial assistance for eligible students pursuing higher education.",
+      "documents": [
+        "Class XII academic records",
+        "Income certificate",
+        "Admission documents",
+        "Documents required by the National Scholarship Portal"
+      ],
+      "application_process": "Eligible students apply through the National Scholarship Portal.",
+      "official_url": "https://scholarships.gov.in/",
+      "source_name": "Ministry of Education, Government of India",
+      "eligibility": {
+        "student": true,
+        "minimum_age": 17,
+        "maximum_age": 30,
+        "maximum_income": 450000,
+        "education_levels": [
+          "Class 12",
+          "Undergraduate"
+        ],
+        "minimum_percentage": 80,
+        "course_types": [
+          "Regular"
+        ]
+      },
+      "important_eligibility": [
+        "Student must satisfy the applicable merit criteria.",
+        "Family income must satisfy the scheme limit.",
+        "Student should be pursuing a regular course."
+      ]
+    },
+
+    {
+      "id": "post-matric-sc",
+      "name": "Post-Matric Scholarship for SC Students",
+      "description": "Financial assistance for eligible Scheduled Caste students pursuing post-matriculation education.",
+      "benefits": "Financial assistance for eligible SC students.",
+      "documents": [
+        "SC certificate",
+        "Income certificate",
+        "Academic records",
+        "Admission proof"
+      ],
+      "application_process": "Eligible students apply through the applicable scholarship portal and State or UT process.",
+      "official_url": "https://socialjustice.gov.in/",
+      "source_name": "Ministry of Social Justice and Empowerment",
+      "eligibility": {
+        "student": true,
+        "maximum_income": 250000,
+        "categories": [
+          "SC"
+        ],
+        "education_levels": [
+          "Undergraduate",
+          "Postgraduate",
+          "PhD"
+        ]
+      },
+      "important_eligibility": [
+        "Applicant must belong to the SC category.",
+        "Family income must satisfy the applicable ceiling.",
+        "Applicant must be pursuing eligible post-matriculation education."
+      ]
+    },
+
+    {
+      "id": "top-class-sc",
+      "name": "Top Class Education Scheme for SC Students",
+      "description": "Financial support for eligible SC students pursuing higher education in notified institutions.",
+      "benefits": "Financial support for eligible higher-education students.",
+      "documents": [
+        "SC certificate",
+        "Income certificate",
+        "Admission proof",
+        "Academic records"
+      ],
+      "application_process": "Eligible students apply through the designated scholarship process.",
+      "official_url": "https://socialjustice.gov.in/",
+      "source_name": "Ministry of Social Justice and Empowerment",
+      "eligibility": {
+        "student": true,
+        "maximum_income": 800000,
+        "categories": [
+          "SC"
+        ],
+        "education_levels": [
+          "Undergraduate",
+          "Postgraduate"
+        ]
+      },
+      "important_eligibility": [
+        "Applicant must belong to the SC category.",
+        "Applicant must satisfy the applicable income requirement.",
+        "Institution and course must satisfy scheme requirements."
+      ]
+    },
+
+    {
+      "id": "nmmss",
+      "name": "National Means-cum-Merit Scholarship Scheme",
+      "description": "Scholarship support for meritorious students from economically weaker sections continuing secondary education.",
+      "benefits": "Scholarship assistance subject to scheme rules.",
+      "documents": [
+        "Academic records",
+        "Income certificate",
+        "School documents"
+      ],
+      "application_process": "Students are selected through the prescribed State or UT selection process.",
+      "official_url": "https://scholarships.gov.in/",
+      "source_name": "Ministry of Education, Government of India",
+      "eligibility": {
+        "student": true,
+        "maximum_income": 350000,
+        "education_levels": [
+          "Class 9",
+          "Class 10",
+          "Class 11",
+          "Class 12"
+        ],
+        "minimum_percentage": 55
+      },
+      "important_eligibility": [
+        "Parental income must satisfy the applicable limit.",
+        "Student must satisfy the academic requirements.",
+        "Selection-test requirements apply."
+      ]
+    },
+
+    {
+      "id": "post-matric-obc",
+      "name": "Post-Matric Scholarship for OBC Students",
+      "description": "Financial assistance for eligible OBC students pursuing post-matriculation education.",
+      "benefits": "Scholarship assistance for eligible OBC students.",
+      "documents": [
+        "OBC certificate",
+        "Income certificate",
+        "Academic records",
+        "Admission proof"
+      ],
+      "application_process": "Eligible students apply through the applicable State or UT scholarship process.",
+      "official_url": "https://socialjustice.gov.in/",
+      "source_name": "Ministry of Social Justice and Empowerment",
+      "eligibility": {
+        "student": true,
+        "maximum_income": 100000,
+        "categories": [
+          "OBC"
+        ],
+        "education_levels": [
+          "Undergraduate",
+          "Postgraduate",
+          "PhD"
+        ]
+      },
+      "important_eligibility": [
+        "Applicant must belong to the OBC category.",
+        "Family income must satisfy the applicable ceiling.",
+        "Applicant must pursue an eligible post-matriculation course."
+      ]
+    },
+
+    {
+      "id": "top-class-obc-ebc-dnt",
+      "name": "Top Class Education for OBC, EBC and DNT Students",
+      "description": "Higher-education support for eligible OBC, EBC and DNT students.",
+      "benefits": "Financial assistance for eligible students pursuing higher education.",
+      "documents": [
+        "Category certificate",
+        "Income certificate",
+        "Admission proof",
+        "Academic records"
+      ],
+      "application_process": "Eligible students apply through the designated scholarship process.",
+      "official_url": "https://socialjustice.gov.in/",
+      "source_name": "Ministry of Social Justice and Empowerment",
+      "eligibility": {
+        "student": true,
+        "categories": [
+          "OBC",
+          "EBC",
+          "DNT"
+        ],
+        "education_levels": [
+          "Undergraduate",
+          "Postgraduate"
+        ]
+      },
+      "important_eligibility": [
+        "Applicant must belong to an eligible category.",
+        "Institution and course must satisfy scheme requirements."
+      ]
+    },
+
+    {
+      "id": "pm-kisan",
+      "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "description": "Income support scheme for eligible landholding farmer families.",
+      "benefits": "₹6,000 per year in three equal installments for eligible farmer families.",
+      "documents": [
+        "Aadhaar and identity documents",
+        "Land ownership records",
+        "Bank account details",
+        "Farmer registration details"
+      ],
+      "application_process": "Eligible farmers can register and check their status through the PM-KISAN portal.",
+      "official_url": "https://pmkisan.gov.in/",
+      "source_name": "Department of Agriculture and Farmers Welfare, Government of India",
+      "eligibility": {
+        "farmer": true,
+        "owns_land": "Yes"
+      },
+      "important_eligibility": [
+        "Farmer family must be an eligible landholding farmer family.",
+        "Land records are used for identification.",
+        "Several exclusion categories apply.",
+        "Income-tax payers are excluded under the scheme rules."
+      ]
+    },
+
+    {
+      "id": "pmfby",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "description": "Government crop insurance scheme providing insurance protection against specified crop losses and risks.",
+      "benefits": "Crop insurance protection for eligible notified crops and areas.",
+      "documents": [
+        "Farmer identity documents",
+        "Land or cultivation records",
+        "Bank account details",
+        "Crop-related information"
+      ],
+      "application_process": "Eligible farmers can enroll through the PMFBY system during the applicable crop-season enrollment period.",
+      "official_url": "https://pmfby.gov.in/",
+      "source_name": "Ministry of Agriculture and Farmers Welfare, Government of India",
+      "eligibility": {
+        "farmer": true,
+        "farming_types": [
+          "Crop farming",
+          "Mixed farming"
+        ]
+      },
+      "important_eligibility": [
+        "Eligibility depends on notified crops and areas.",
+        "Enrollment is subject to applicable crop-season rules.",
+        "Actual eligibility should be verified for the farmer's State, crop and season."
+      ]
+    },
+
+    {
+      "id": "kisan-credit-card",
+      "name": "Kisan Credit Card (KCC)",
+      "description": "Credit facility designed to provide timely agricultural credit to eligible farmers and agricultural activities.",
+      "benefits": "Access to agricultural credit for eligible farming and related activities.",
+      "documents": [
+        "Identity proof",
+        "Address proof",
+        "Land or cultivation documents",
+        "Bank-required documents"
+      ],
+      "application_process": "Farmers can approach participating banks and financial institutions for KCC.",
+      "official_url": "https://www.myscheme.gov.in/",
+      "source_name": "Government of India",
+      "eligibility": {
+        "farmer": true,
+        "owns_land": "Yes"
+      },
+      "important_eligibility": [
+        "Eligibility is determined by the participating lending institution.",
+        "Landholding and agricultural activity documents may be required.",
+        "Loan amount and terms depend on the applicable credit assessment."
+      ]
+    },
+
+    {
+      "id": "pm-kusum",
+      "name": "PM-KUSUM",
+      "description": "Scheme supporting solarisation of agricultural pumps and renewable-energy installations for the farm sector.",
+      "benefits": "Financial support for eligible solar agricultural pumps and other components under PM-KUSUM.",
+      "documents": [
+        "Farmer identity documents",
+        "Land-related documents",
+        "Agricultural pump or electricity documents where applicable",
+        "Bank details"
+      ],
+      "application_process": "Farmers apply through the designated State implementing agency according to the applicable PM-KUSUM component.",
+      "official_url": "https://pmkusum.mnre.gov.in/",
+      "source_name": "Ministry of New and Renewable Energy, Government of India",
+      "eligibility": {
+        "farmer": true,
+        "owns_land": "Yes",
+        "irrigation": "Yes"
+      },
+      "important_eligibility": [
+        "Eligibility depends on the PM-KUSUM component.",
+        "State implementing agencies determine applicable implementation conditions.",
+        "Certain components support individual farmers and agricultural pump users."
+      ]
+    },
+
+    {
+      "id": "agriculture-infrastructure-fund",
+      "name": "Agriculture Infrastructure Fund (AIF)",
+      "description": "Financing facility supporting eligible agricultural infrastructure and post-harvest management projects.",
+      "benefits": "Financing support for eligible agricultural infrastructure projects.",
+      "documents": [
+        "Project proposal",
+        "Identity and registration documents",
+        "Land or project documents",
+        "Bank and financial documents"
+      ],
+      "application_process": "Eligible beneficiaries submit projects through the Agriculture Infrastructure Fund process and participating financial institutions.",
+      "official_url": "https://agriinfra.dac.gov.in/",
+      "source_name": "Department of Agriculture and Farmers Welfare, Government of India",
+      "eligibility": {
+        "farmer": true
+      },
+      "important_eligibility": [
+        "Farmers are among the eligible beneficiary categories.",
+        "The project must fall within eligible agriculture infrastructure activities.",
+        "Examples include post-harvest management and certain community farming assets.",
+        "Loan and project approval requirements apply."
+      ]
+    }
+  ]
+}
