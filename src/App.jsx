@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar.jsx";
 import EligibilityForm from "./components/EligibilityForm.jsx";
 import ResultsSection from "./components/ResultsSection.jsx";
 import HeroSlider from "./components/HeroSlider.jsx";
+import WhoAreYou from "./components/WhoAreYou.jsx";
 
 import "./App.css";
 

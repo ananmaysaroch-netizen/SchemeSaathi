@@ -3,380 +3,304 @@
 ========================================= */
 
 .who-section {
-    width: 100%;
-  
-    max-width: 1100px;
-  
-    margin: 100px auto 80px;
-  
-    padding: 0 30px;
-  
-    box-sizing: border-box;
+  padding: 90px 24px;
+
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(17, 166, 143, 0.08),
+      transparent 30%
+    ),
+    #f6faf9;
+}
+
+
+.who-container {
+  width: min(1100px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.who-heading {
+  text-align: center;
+
+  max-width: 700px;
+
+  margin: 0 auto 45px;
+}
+
+
+.section-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+
+  background: #e5f7f2;
+
+  color: #07957f;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+
+.who-heading h2 {
+  margin: 16px 0 12px;
+
+  color: #102f4a;
+
+  font-size: clamp(32px, 5vw, 48px);
+
+  line-height: 1.1;
+
+  font-weight: 800;
+}
+
+
+.who-heading p {
+  margin: 0;
+
+  color: #60788a;
+
+  font-size: 17px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   PROFILE GRID
+========================================= */
+
+.profile-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.profile-card {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  width: 100%;
+
+  min-height: 150px;
+
+  padding: 24px;
+
+  border: 1px solid #dce9e7;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  box-shadow:
+    0 8px 24px rgba(20, 60, 70, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.profile-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #9bd8ca;
+
+  background: #fbfffe;
+
+  box-shadow:
+    0 16px 35px rgba(20, 60, 70, 0.11);
+}
+
+
+.profile-card:active {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   ICON
+========================================= */
+
+.profile-icon {
+  flex-shrink: 0;
+
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #eaf8f4;
+
+  font-size: 30px;
+
+  transition:
+    transform 0.25s ease;
+}
+
+
+.profile-card:hover .profile-icon {
+  transform: scale(1.08);
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.profile-content {
+  flex: 1;
+}
+
+
+.profile-content h3 {
+  margin: 0 0 7px;
+
+  color: #173c5e;
+
+  font-size: 18px;
+
+  font-weight: 750;
+}
+
+
+.profile-content p {
+  margin: 0;
+
+  color: #718493;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   ARROW
+========================================= */
+
+.profile-arrow {
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: #f0f6f5;
+
+  color: #168e7c;
+
+  font-size: 18px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.profile-card:hover .profile-arrow {
+  transform: translateX(4px);
+
+  background: #dff5ee;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .profile-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
   }
-  
-  
-  /* =========================================
-     HEADING
-  ========================================= */
-  
-  .who-heading {
-    text-align: center;
-  
-    margin-bottom: 45px;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .who-section {
+    padding: 65px 18px;
   }
-  
-  .who-heading > span {
-    display: inline-block;
-  
-    margin-bottom: 12px;
-  
-    font-size: 12px;
-  
-    font-weight: 800;
-  
-    letter-spacing: 2px;
-  
-    color: #159a83;
-  }
-  
-  .who-heading h2 {
-    margin: 0;
-  
-    font-size: 42px;
-  
-    line-height: 1.12;
-  
-    letter-spacing: -1.2px;
-  
-    color: #102a43;
-  }
-  
-  .who-heading h2 strong {
-    color: #159a83;
-  }
-  
-  .who-heading p {
-    max-width: 570px;
-  
-    margin: 18px auto 0;
-  
-    font-size: 16px;
-  
-    line-height: 1.6;
-  
-    color: #627d98;
-  }
-  
-  
-  /* =========================================
-     PROFILE CARDS
-  ========================================= */
-  
-  .profile-cards {
-    display: grid;
-  
-    grid-template-columns: repeat(2, 1fr);
-  
-    gap: 28px;
-  }
-  
-  
-  /* =========================================
-     CARD
-  ========================================= */
-  
-  .profile-card {
-    position: relative;
-  
-    min-height: 330px;
-  
-    overflow: hidden;
-  
-    padding: 38px;
-  
-    border: 1px solid rgba(255, 255, 255, 0.9);
-  
-    border-radius: 30px;
-  
-    text-align: left;
-  
-    cursor: pointer;
-  
-    display: flex;
-  
-    flex-direction: column;
-  
-    justify-content: space-between;
-  
-    box-shadow:
-      0 18px 50px rgba(16, 42, 67, 0.10);
-  
-    transition:
-      transform 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-  
-  
-  /* =========================================
-     FARMER CARD
-  ========================================= */
-  
-  .farmer-card {
-    background:
-      linear-gradient(
-        135deg,
-        #e9f8f2 0%,
-        #d8f1e8 100%
-      );
-  }
-  
-  
-  /* =========================================
-     STUDENT CARD
-  ========================================= */
-  
-  .student-card {
-    background:
-      linear-gradient(
-        135deg,
-        #eef3ff 0%,
-        #e1eaff 100%
-      );
-  }
-  
-  
-  /* =========================================
-     CARD HOVER
-  ========================================= */
-  
-  .profile-card:hover {
-    transform: translateY(-10px);
-  
-    box-shadow:
-      0 30px 70px rgba(16, 42, 67, 0.16);
-  }
-  
-  
-  /* =========================================
-     DECORATIVE GLOW
-  ========================================= */
-  
-  .profile-glow {
-    position: absolute;
-  
-    width: 220px;
-    height: 220px;
-  
-    right: -80px;
-    top: -80px;
-  
-    border-radius: 50%;
-  
-    background: rgba(255, 255, 255, 0.45);
-  
-    transition:
-      transform 0.5s ease;
-  }
-  
-  .profile-card:hover .profile-glow {
-    transform: scale(1.25);
-  }
-  
-  
-  /* =========================================
-     ICON
-  ========================================= */
-  
-  .profile-icon {
-    position: relative;
-  
-    width: 72px;
-    height: 72px;
-  
-    display: flex;
-  
-    align-items: center;
-    justify-content: center;
-  
-    border-radius: 22px;
-  
-    background: rgba(255, 255, 255, 0.75);
-  
-    font-size: 38px;
-  
-    box-shadow:
-      0 10px 25px rgba(16, 42, 67, 0.08);
-  
-    transition:
-      transform 0.35s ease;
-  }
-  
-  .profile-card:hover .profile-icon {
-    transform:
-      translateY(-5px)
-      rotate(-3deg)
-      scale(1.08);
-  }
-  
-  
-  /* =========================================
-     CARD CONTENT
-  ========================================= */
-  
-  .profile-card-content {
-    position: relative;
-  
-    z-index: 2;
-  
-    margin-top: 25px;
-  }
-  
-  .profile-label {
-    display: block;
-  
-    margin-bottom: 8px;
-  
-    font-size: 11px;
-  
-    font-weight: 800;
-  
-    letter-spacing: 1.5px;
-  
-    color: #627d98;
-  }
-  
-  .profile-card h3 {
-    margin: 0 0 10px;
-  
-    font-size: 28px;
-  
-    letter-spacing: -0.5px;
-  
-    color: #102a43;
-  }
-  
-  .profile-card p {
-    max-width: 390px;
-  
-    margin: 0;
-  
-    font-size: 15px;
-  
-    line-height: 1.6;
-  
-    color: #526a7f;
-  }
-  
-  
-  /* =========================================
-     ARROW
-  ========================================= */
-  
-  .profile-arrow {
-    display: inline-flex;
-  
-    align-items: center;
-  
-    gap: 8px;
-  
-    margin-top: 24px;
-  
-    font-size: 14px;
-  
-    font-weight: 700;
-  
-    color: #159a83;
-  
-    transition:
-      gap 0.25s ease;
-  }
-  
-  .profile-card:hover .profile-arrow {
+
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+
     gap: 14px;
   }
-  
-  .profile-arrow span {
-    font-size: 19px;
+
+
+  .profile-card {
+    min-height: 125px;
+
+    padding: 20px;
   }
-  
-  
-  /* =========================================
-     ACCESSIBILITY
-  ========================================= */
-  
-  .profile-card:focus {
-    outline: none;
+
+
+  .profile-icon {
+    width: 54px;
+    height: 54px;
+
+    font-size: 26px;
   }
-  
-  .profile-card:focus-visible {
-    outline: 3px solid #159a83;
-  
-    outline-offset: 4px;
+
+
+  .who-heading p {
+    font-size: 15px;
   }
-  
-  
-  /* =========================================
-     MOBILE
-  ========================================= */
-  
-  @media (max-width: 750px) {
-  
-    .who-section {
-      margin-top: 70px;
-  
-      padding: 0 20px;
-    }
-  
-    .who-heading h2 {
-      font-size: 34px;
-    }
-  
-    .profile-cards {
-      grid-template-columns: 1fr;
-  
-      gap: 20px;
-    }
-  
-    .profile-card {
-      min-height: 300px;
-  
-      padding: 30px;
-    }
-  }
-  
-  
-  @media (max-width: 450px) {
-  
-    .who-heading h2 {
-      font-size: 29px;
-    }
-  
-    .who-heading p {
-      font-size: 14px;
-    }
-  
-    .profile-card {
-      min-height: 280px;
-  
-      border-radius: 24px;
-    }
-  
-    .profile-card h3 {
-      font-size: 25px;
-    }
-  }
-  
-  
-  /* =========================================
-     REDUCED MOTION
-  ========================================= */
-  
-  @media (prefers-reduced-motion: reduce) {
-  
-    .profile-card,
-    .profile-icon,
-    .profile-glow,
-    .profile-arrow {
-      transition: none;
-    }
-  }
+
+}
