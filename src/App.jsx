@@ -4,13 +4,13 @@ import Navbar from "./components/Navbar.jsx";
 import EligibilityForm from "./components/EligibilityForm.jsx";
 import ResultsSection from "./components/ResultsSection.jsx";
 import HeroSlider from "./components/HeroSlider.jsx";
-import WhoAreYou from "./components/WhoAreYou.jsx";
+
 
 import "./App.css";
 
 
 const FIND_SCHEMES_URL =
-  "http://127.0.0.1:8000/api/find-schemes";
+  "https://schemesaathi-x277.onrender.com/api/find-schemes";
 
 
 function App() {
