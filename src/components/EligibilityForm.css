@@ -999,3 +999,118 @@
     }
   
   }
+  /* =========================================================
+   FIND MY SCHEMES BUTTON
+   ========================================================= */
+
+.find-schemes-button {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  min-height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 38px;
+  padding: 0 28px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #123c63 0%,
+    #155e75 45%,
+    #159a83 100%
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.15px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 14px 30px rgba(21, 94, 117, 0.20),
+    0 4px 10px rgba(21, 154, 131, 0.10);
+
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.find-schemes-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 38px rgba(21, 94, 117, 0.28),
+    0 6px 14px rgba(21, 154, 131, 0.15);
+
+  filter: brightness(1.06);
+}
+
+.find-schemes-button:active {
+  transform: translateY(-1px) scale(0.985);
+
+  box-shadow:
+    0 9px 20px rgba(21, 94, 117, 0.20);
+}
+
+.find-schemes-button:focus-visible {
+  outline: 3px solid rgba(21, 154, 131, 0.25);
+  outline-offset: 4px;
+}
+
+.find-schemes-button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+  transform: none;
+
+  box-shadow:
+    0 8px 20px rgba(21, 94, 117, 0.12);
+}
+
+
+/* Loading spinner */
+
+.find-schemes-button:disabled::after {
+  content: "";
+
+  width: 17px;
+  height: 17px;
+
+  margin-left: 10px;
+
+  border: 2px solid rgba(255, 255, 255, 0.30);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: findSchemesSpinner 0.7s linear infinite;
+}
+
+
+@keyframes findSchemesSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .find-schemes-button {
+    min-height: 56px;
+    margin-top: 30px;
+    border-radius: 14px;
+    font-size: 14px;
+  }
+}
