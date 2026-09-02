@@ -8,19 +8,28 @@ import HeroSlider from "./components/HeroSlider.jsx";
 
 import "./App.css";
 
+// ======================================================
+// BACKEND API
+// ======================================================
+
 const FIND_SCHEMES_URL =
   "https://schemesaathi-x277.onrender.com/api/find-schemes";
 
 function App() {
+  // ======================================================
+  // APPLICATION STATE
+  // ======================================================
+
   const [selectedProfile, setSelectedProfile] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [apiResponse, setApiResponse] = useState(null);
 
-  // ================================
-  // PROFILE SELECTION
-  // ================================
+  // ======================================================
+  // STEP 1: PROFILE SELECTION
+  // ======================================================
+
   function handleProfileSelect(profile) {
     console.log("Selected profile:", profile);
 
@@ -29,6 +38,7 @@ function App() {
     setApiResponse(null);
     setError("");
 
+    // Scroll to the eligibility form
     setTimeout(() => {
       document
         .querySelector("#eligibility")
@@ -39,95 +49,140 @@ function App() {
     }, 100);
   }
 
-  // ================================
-  // SEARCH SCHEMES
-  // ================================
+  // ======================================================
+  // STEP 2: FIND SCHEMES
+  // ======================================================
+
   async function handleSearch(form) {
+    console.log("Form received from EligibilityForm:", form);
+
     setHasSearched(true);
     setIsLoading(true);
     setError("");
     setApiResponse(null);
 
+    // ====================================================
+    // CREATE BACKEND PAYLOAD
+    // ====================================================
+
     const payload = {
-      age: Number(form.age),
-      state: form.state,
-      income: Number(form.annualIncome),
+      // Basic information
+      age: Number(form.age) || 0,
+      state: form.state || "",
+      income: Number(form.annualIncome) || 0,
 
-      occupation: selectedProfile,
+      // Selected profile
+      occupation: selectedProfile || "",
 
+      // Student information
       educationLevel: form.educationLevel || "",
 
-      percentage: form.percentage
-        ? Number(form.percentage)
-        : null,
+      percentage:
+        form.percentage !== "" &&
+        form.percentage !== undefined &&
+        form.percentage !== null
+          ? Number(form.percentage)
+          : null,
 
       category: form.category || "",
       courseType: form.courseType || "",
 
+      // Farmer information
       ownsLand: form.ownsLand || "",
 
-      landSize: form.landSize
-        ? Number(form.landSize)
-        : null,
+      landSize:
+        form.landSize !== "" &&
+        form.landSize !== undefined &&
+        form.landSize !== null
+          ? Number(form.landSize)
+          : null,
 
       farmingType: form.farmingType || "",
       hasKCC: form.hasKCC || "",
       irrigation: form.irrigation || "",
 
+      // Compatibility fields
       student: selectedProfile === "Student",
-
       area: form.location || "",
-
-      gender: form.gender || "",
+      gender: form.gender || "Prefer not to say",
     };
 
-    console.log("Sending scheme request:", payload);
+    console.log("Sending payload to backend:");
+    console.log(payload);
+
+    // ====================================================
+    // SEND REQUEST
+    // ====================================================
 
     try {
       const response = await fetch(FIND_SCHEMES_URL, {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
+
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error(
-          `Backend returned ${response.status}`
-        );
-      }
+      console.log("Backend status:", response.status);
 
+      // Try to read the response even if the status is an error
       const data = await response.json();
 
-      console.log("Scheme response:", data);
+      console.log("Backend response:", data);
+
+      // ==================================================
+      // HANDLE BACKEND ERROR
+      // ==================================================
+
+      if (!response.ok) {
+        const backendMessage =
+          data?.detail ||
+          data?.message ||
+          `Backend returned status ${response.status}`;
+
+        throw new Error(backendMessage);
+      }
+
+      // ==================================================
+      // SUCCESS
+      // ==================================================
 
       setApiResponse(data);
+      setError("");
 
       // Scroll to results
       setTimeout(() => {
         document
-          .querySelector(".results-section")
+          .querySelector("#results")
           ?.scrollIntoView({
             behavior: "smooth",
             block: "start",
           });
-      }, 100);
+      }, 150);
     } catch (err) {
       console.error("Scheme search error:", err);
 
+      setApiResponse(null);
+
       setError(
-        "Could not reach the SchemeSaathi backend. Please try again."
+        err.message ||
+          "Could not connect to the SchemeSaathi backend."
       );
     } finally {
       setIsLoading(false);
     }
   }
 
-  // ================================
+  // ======================================================
   // CHANGE PROFILE
-  // ================================
+  // ======================================================
+
   function handleChangeProfile() {
+    console.log("Changing profile");
+
     setSelectedProfile(null);
     setHasSearched(false);
     setApiResponse(null);
@@ -139,9 +194,10 @@ function App() {
     });
   }
 
-  // ================================
+  // ======================================================
   // GET STARTED
-  // ================================
+  // ======================================================
+
   function handleGetStarted() {
     document
       .querySelector("#who-section")
@@ -151,19 +207,23 @@ function App() {
       });
   }
 
-  // ================================
+  // ======================================================
   // UI
-  // ================================
+  // ======================================================
+
   return (
     <div className="app">
       <Navbar />
 
       <main>
-        {/* ==========================
+
+        {/* =================================================
             HERO
-        ========================== */}
+        ================================================= */}
+
         <section className="hero">
           <div className="hero-copy">
+
             <h1>
               Find government
               <br />
@@ -177,7 +237,10 @@ function App() {
               relevant government schemes.
             </p>
 
+            {/* HERO BENEFITS */}
+
             <div className="hero-benefits">
+
               <div className="hero-benefit">
                 <span>✓</span>
                 Personalized for You
@@ -197,9 +260,13 @@ function App() {
                 <span>✓</span>
                 Easy Scheme Matching
               </div>
+
             </div>
 
+            {/* HERO BUTTONS */}
+
             <div className="hero-actions">
+
               <button
                 type="button"
                 className="primary-button"
@@ -215,44 +282,65 @@ function App() {
               >
                 See How It Works
               </button>
+
             </div>
+
           </div>
+
+          {/* HERO SLIDER */}
 
           <div className="hero-visual">
             <HeroSlider />
           </div>
         </section>
 
-        {/* ==========================
-            STEP 1 - WHO ARE YOU
-        ========================== */}
+
+        {/* =================================================
+            STEP 1
+            WHO ARE YOU?
+        ================================================= */}
+
         {!selectedProfile && !hasSearched && (
-          <WhoAreYou
-            onSelect={handleProfileSelect}
-          />
+          <section id="who-section">
+            <WhoAreYou
+              onSelect={handleProfileSelect}
+            />
+          </section>
         )}
 
-        {/* ==========================
-            STEP 2 - DETAILS
-        ========================== */}
-        {selectedProfile && (
-          <EligibilityForm
-            onSearch={handleSearch}
-            isLoading={isLoading}
-            selectedProfile={selectedProfile}
-            onChangeProfile={handleChangeProfile}
-          />
+
+        {/* =================================================
+            STEP 2
+            ELIGIBILITY DETAILS
+        ================================================= */}
+
+        {selectedProfile && !hasSearched && (
+          <section id="eligibility">
+            <EligibilityForm
+              onSearch={handleSearch}
+              isLoading={isLoading}
+              selectedProfile={selectedProfile}
+              onChangeProfile={handleChangeProfile}
+            />
+          </section>
         )}
 
-        {/* ==========================
+
+        {/* =================================================
             RESULTS
-        ========================== */}
-        <ResultsSection
-          hasSearched={hasSearched}
-          isLoading={isLoading}
-          error={error}
-          apiResponse={apiResponse}
-        />
+        ================================================= */}
+
+        {(hasSearched || isLoading || error) && (
+          <section id="results">
+            <ResultsSection
+              hasSearched={hasSearched}
+              isLoading={isLoading}
+              error={error}
+              apiResponse={apiResponse}
+            />
+          </section>
+        )}
+
       </main>
     </div>
   );

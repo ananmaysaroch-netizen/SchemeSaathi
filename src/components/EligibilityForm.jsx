@@ -8,23 +8,30 @@ function EligibilityForm({
   onChangeProfile,
 }) {
   const [form, setForm] = useState({
+    // Basic information
     age: "",
     state: "",
     annualIncome: "",
     gender: "",
     location: "",
 
+    // Student information
     educationLevel: "",
     percentage: "",
     category: "",
     courseType: "",
 
+    // Farmer information
     ownsLand: "",
     landSize: "",
     farmingType: "",
     hasKCC: "",
     irrigation: "",
   });
+
+  // =====================================================
+  // HANDLE INPUT CHANGE
+  // =====================================================
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -35,12 +42,69 @@ function EligibilityForm({
     }));
   }
 
+  // =====================================================
+  // HANDLE FORM SUBMIT
+  // =====================================================
+
   function handleSubmit(event) {
     event.preventDefault();
+
+    // Basic validation
+    if (!form.age || !form.state || !form.annualIncome) {
+      alert("Please fill in Age, State and Annual Family Income.");
+      return;
+    }
+
+    // Student validation
+    if (selectedProfile === "Student") {
+      if (!form.educationLevel) {
+        alert("Please select your Education Level.");
+        return;
+      }
+
+      if (!form.category) {
+        alert("Please select your Category.");
+        return;
+      }
+
+      if (!form.courseType) {
+        alert("Please select your Course Type.");
+        return;
+      }
+    }
+
+    // Farmer validation
+    if (selectedProfile === "Farmer") {
+      if (!form.ownsLand) {
+        alert("Please select whether you own agricultural land.");
+        return;
+      }
+
+      if (!form.farmingType) {
+        alert("Please select your Farming Type.");
+        return;
+      }
+
+      if (!form.hasKCC) {
+        alert("Please select whether you have KCC.");
+        return;
+      }
+
+      if (!form.irrigation) {
+        alert("Please select your irrigation status.");
+        return;
+      }
+    }
+
+    console.log("Submitting eligibility form:", form);
+
     onSearch(form);
   }
 
-  // Don't show the form until a profile is selected
+  // =====================================================
+  // NO PROFILE SELECTED
+  // =====================================================
+
   if (!selectedProfile) {
     return null;
   }
@@ -48,7 +112,9 @@ function EligibilityForm({
   return (
     <section className="eligibility" id="eligibility">
 
-      {/* HEADER */}
+      {/* =================================================
+          HEADER
+      ================================================= */}
 
       <div className="eligibility-header">
 
@@ -65,8 +131,13 @@ function EligibilityForm({
           schemes that are relevant to your profile.
         </p>
 
+        {/* SELECTED PROFILE */}
+
         <div className="selected-profile">
-          <span>Selected profile:</span>
+
+          <span>
+            Selected profile:
+          </span>
 
           <strong>
             {selectedProfile}
@@ -74,21 +145,26 @@ function EligibilityForm({
 
           <button
             type="button"
-            onClick={onChangeProfile}
             className="change-profile-button"
+            onClick={onChangeProfile}
           >
             Change
           </button>
+
         </div>
 
       </div>
 
 
-      {/* FORM */}
+      {/* =================================================
+          FORM
+      ================================================= */}
 
       <form onSubmit={handleSubmit}>
 
-        {/* BASIC INFORMATION */}
+        {/* =================================================
+            BASIC INFORMATION
+        ================================================= */}
 
         <div className="form-section">
 
@@ -270,7 +346,7 @@ function EligibilityForm({
             </div>
 
 
-            {/* INCOME */}
+            {/* ANNUAL INCOME */}
 
             <div className="form-field">
 
@@ -364,7 +440,9 @@ function EligibilityForm({
         </div>
 
 
-        {/* STUDENT INFORMATION */}
+        {/* =================================================
+            STUDENT INFORMATION
+        ================================================= */}
 
         {selectedProfile === "Student" && (
 
@@ -376,7 +454,7 @@ function EligibilityForm({
 
             <div className="form-grid">
 
-              {/* EDUCATION */}
+              {/* EDUCATION LEVEL */}
 
               <div className="form-field">
 
@@ -389,6 +467,7 @@ function EligibilityForm({
                   name="educationLevel"
                   value={form.educationLevel}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -460,6 +539,7 @@ function EligibilityForm({
                   name="category"
                   value={form.category}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -491,7 +571,7 @@ function EligibilityForm({
               </div>
 
 
-              {/* COURSE */}
+              {/* COURSE TYPE */}
 
               <div className="form-field">
 
@@ -504,6 +584,7 @@ function EligibilityForm({
                   name="courseType"
                   value={form.courseType}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -549,7 +630,9 @@ function EligibilityForm({
         )}
 
 
-        {/* FARMER INFORMATION */}
+        {/* =================================================
+            FARMER INFORMATION
+        ================================================= */}
 
         {selectedProfile === "Farmer" && (
 
@@ -561,7 +644,7 @@ function EligibilityForm({
 
             <div className="form-grid">
 
-              {/* LAND */}
+              {/* OWNS LAND */}
 
               <div className="form-field">
 
@@ -574,6 +657,7 @@ function EligibilityForm({
                   name="ownsLand"
                   value={form.ownsLand}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -628,6 +712,7 @@ function EligibilityForm({
                   name="farmingType"
                   value={form.farmingType}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -672,6 +757,7 @@ function EligibilityForm({
                   name="hasKCC"
                   value={form.hasKCC}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -704,6 +790,7 @@ function EligibilityForm({
                   name="irrigation"
                   value={form.irrigation}
                   onChange={handleChange}
+                  required
                 >
 
                   <option value="">
@@ -729,7 +816,9 @@ function EligibilityForm({
         )}
 
 
-        {/* SUBMIT BUTTON */}
+        {/* =================================================
+            SUBMIT
+        ================================================= */}
 
         <div className="form-actions">
 

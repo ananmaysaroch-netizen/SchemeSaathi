@@ -581,15 +581,16 @@
   
   
   /* =========================================================
-     SUBMIT BUTTON
+     FIND MY SCHEMES — PREMIUM BUTTON
      ========================================================= */
   
-  .eligibility-submit {
+  .eligibility-submit,
+  .eligibility-form button[type="submit"] {
     position: relative;
     z-index: 5;
   
     width: 100%;
-    min-height: 59px;
+    min-height: 60px;
   
     display: flex;
     align-items: center;
@@ -600,13 +601,14 @@
     overflow: hidden;
   
     border: none;
-    border-radius: 15px;
+    border-radius: 16px;
   
     background:
       linear-gradient(
         135deg,
-        #173f78,
-        #235895
+        #123c63 0%,
+        #155e75 45%,
+        #159a83 100%
       );
   
     color: #ffffff;
@@ -615,21 +617,26 @@
     font-size: 15px;
     font-weight: 800;
   
-    letter-spacing: 0.1px;
+    letter-spacing: 0.15px;
   
     cursor: pointer;
   
     box-shadow:
-      0 12px 28px rgba(23, 63, 120, 0.20);
+      0 14px 30px rgba(21, 94, 117, 0.20),
+      0 4px 10px rgba(21, 154, 131, 0.10);
   
     transition:
-      transform 0.25s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.25s ease,
-      filter 0.25s ease;
+      filter 0.25s ease,
+      background 0.25s ease;
   }
   
   
-  .eligibility-submit::before {
+  /* SHINE EFFECT */
+  
+  .eligibility-submit::before,
+  .eligibility-form button[type="submit"]::before {
     content: "";
   
     position: absolute;
@@ -640,45 +647,79 @@
       linear-gradient(
         110deg,
         transparent 20%,
-        rgba(255, 255, 255, 0.16) 48%,
+        rgba(255, 255, 255, 0.18) 48%,
         transparent 72%
       );
   
     transform: translateX(-120%);
   
     transition: transform 0.7s ease;
+  
+    pointer-events: none;
   }
   
   
-  .eligibility-submit:hover {
+  /* ARROW / TEXT SHOULD STAY ABOVE SHINE */
+  
+  .eligibility-submit *,
+  .eligibility-form button[type="submit"] * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  
+  /* HOVER */
+  
+  .eligibility-submit:hover,
+  .eligibility-form button[type="submit"]:hover {
     transform: translateY(-3px);
   
     box-shadow:
-      0 17px 36px rgba(23, 63, 120, 0.27);
+      0 18px 38px rgba(21, 94, 117, 0.26),
+      0 6px 14px rgba(21, 154, 131, 0.14);
   
-    filter: brightness(1.04);
+    filter: brightness(1.05);
   }
   
   
-  .eligibility-submit:hover::before {
+  .eligibility-submit:hover::before,
+  .eligibility-form button[type="submit"]:hover::before {
     transform: translateX(120%);
   }
   
   
-  .eligibility-submit:active {
-    transform: translateY(-1px) scale(0.99);
+  /* ACTIVE */
+  
+  .eligibility-submit:active,
+  .eligibility-form button[type="submit"]:active {
+    transform: translateY(-1px) scale(0.985);
+  
+    box-shadow:
+      0 9px 20px rgba(21, 94, 117, 0.20);
   }
   
   
-  .eligibility-submit:disabled {
+  /* FOCUS */
+  
+  .eligibility-submit:focus-visible,
+  .eligibility-form button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(21, 154, 131, 0.25);
+    outline-offset: 4px;
+  }
+  
+  
+  /* DISABLED / LOADING */
+  
+  .eligibility-submit:disabled,
+  .eligibility-form button[type="submit"]:disabled {
     cursor: wait;
   
-    opacity: 0.75;
+    opacity: 0.78;
   
     transform: none;
   
     box-shadow:
-      0 8px 20px rgba(23, 63, 120, 0.12);
+      0 8px 20px rgba(21, 94, 117, 0.12);
   }
   
   
@@ -686,15 +727,16 @@
      LOADING SPINNER
      ========================================================= */
   
-  .eligibility-submit:disabled::after {
+  .eligibility-submit:disabled::after,
+  .eligibility-form button[type="submit"]:disabled::after {
     content: "";
   
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   
-    margin-right: 10px;
+    margin-left: 10px;
   
-    border: 2px solid rgba(255, 255, 255, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.30);
     border-top-color: #ffffff;
   
     border-radius: 50%;
@@ -707,8 +749,7 @@
      FOCUS ACCESSIBILITY
      ========================================================= */
   
-  .form-back-button:focus-visible,
-  .eligibility-submit:focus-visible {
+  .form-back-button:focus-visible {
     outline: 3px solid rgba(21, 154, 131, 0.25);
     outline-offset: 4px;
   }
@@ -921,12 +962,15 @@
     }
   
   
-    .eligibility-submit {
+    .eligibility-submit,
+    .eligibility-form button[type="submit"] {
       min-height: 56px;
   
       margin-top: 30px;
   
       font-size: 14px;
+  
+      border-radius: 14px;
     }
   
   }
@@ -945,7 +989,9 @@
       animation: none;
     }
   
+  
     .eligibility-submit,
+    .eligibility-form button[type="submit"],
     .form-field input,
     .form-field select,
     .form-back-button {
